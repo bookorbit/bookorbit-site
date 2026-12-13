@@ -89,6 +89,16 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Magazines',
+          items: [
+            { label: 'Magazines in BookOrbit', slug: 'magazines/overview' },
+            { label: 'Setting Up a Magazine Library', slug: 'magazines/library-setup' },
+            { label: 'Issue Dates', slug: 'magazines/issue-dates' },
+            { label: 'Browsing & Reading Magazines', slug: 'magazines/browsing' },
+            { label: 'Magazine Fixes & Limits', slug: 'magazines/troubleshooting' },
+          ],
+        },
+        {
           label: 'AI Features',
           items: [
             { label: 'What is AI in BookOrbit?', slug: 'ai/overview' },

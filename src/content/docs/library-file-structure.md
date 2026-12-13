@@ -20,6 +20,8 @@ Every library has a **scan mode** chosen during setup. That mode must match how 
 
 **For comics and manga** kept in one folder per series, the layout Komga and Kavita use, choose **Series folders**. See [Comics](#comics).
 
+**For magazines and newspapers**, choose **Magazines**, which arrives with the next BookOrbit release. See [Setting Up a Magazine Library](/magazines/library-setup#arrange-the-folders) for folders and file names.
+
 **For audiobooks**, Folder as Book requires that each audiobook has its own dedicated folder. If any subfolder contains audio files, BookOrbit treats that entire folder as one audiobook - all tracks merged together, regardless of their names. See the [Audiobooks](#audiobooks) section below.
 :::
 
