@@ -1,147 +1,172 @@
 ---
 title: "Dashboard"
-description: "Customize personal reading widgets, shelves, goals, streaks, and library insights."
+description: "Cards and shelves that show what to read next, and how to add, remove and arrange them."
 ---
 
+You open BookOrbit with ten spare minutes and no plan. The dashboard answers the first questions: which book you were in the middle of, how long it needs, what to start next, and whether the week is on track. Shelves of covers below the cards hold the rest of the library. Everything on it is personal to you.
 
-The dashboard is the first thing you see when you open BookOrbit. It gives you a quick pulse on your reading life - what you're currently reading, how consistent you've been, and what your library looks like. Everything on it is personal to you.
+This page describes the web app.
 
-<img src="/images/dashboard/dashboard-overview.webp" alt="BookOrbit dashboard showing widgets across the top and two book shelf scrollers below" class="img-lg img-bordered" />
+<img src="/images/dashboard/dashboard-overview.webp" alt="BookOrbit dashboard with cards for the book in progress, a highlight, a reading goal and streak, and shelves of book covers and magazines" class="img-bordered" />
 
-## Two layers: widgets and shelves
+## Cards and shelves
 
-The dashboard has two distinct layers:
+The dashboard has two kinds of tiles:
 
-- **Widgets** - compact stat cards that run across the top. Each widget surfaces a specific piece of information about your reading habits or library.
-- **Shelves** - horizontal book rows below the widgets. Each shelf is a scrollable row of covers you can click directly into.
+- **Cards** are compact tiles that each answer one question: the book you are on, your streak, your yearly goal.
+- **Shelves** are rows of covers. Click a cover to open the book.
 
-Both are fully customizable.
+The greeting at the top follows the time of day and the time zone saved for your account. Two to six cards sit side by side depending on the width of the window. On a phone each row of cards swipes sideways.
 
-## Customizing the dashboard
+A card with nothing to show yet stays out of the way and joins the page by itself:
 
-Click the **tune icon** in the bottom-right corner of the dashboard to open the **Customize Dashboard** panel. It has two tabs: **Widgets** and **Shelves**.
+- **Currently Reading** and **Where Were We** join when you open a book.
+- **Your Week** and **Streak** join after your first day of reading.
+- **Highlight of the Day** joins with your first highlight.
+- **Your Series** joins when you own two books of a series.
+- **On Its Way** joins while a book you requested is on its way.
 
-<img src="/images/dashboard/customize-widgets.webp" alt="Customize Dashboard panel showing the Widgets tab with 12 widgets, each with a toggle and drag handle" class="img-xs img-bordered" />
+## Cards
 
-In both tabs you can:
-- **Toggle** any widget or shelf on or off
-- **Drag to reorder** using the grip handle (mouse), or use the up/down arrows (touch)
-- **Reset to defaults** to restore the original layout
-
-Widget preferences are saved to your account and follow you across devices. Shelf preferences are saved in your browser's local storage and are per-device.
-
-## Widgets
-
-Twelve widgets are available, each surfacing a different aspect of your reading life - progress, consistency, habits, and library health.
+A new account starts with nine cards. Three more are available from the editor, see [Customizing the dashboard](#customizing-the-dashboard).
 
 ### Currently Reading
 
-<img src="/images/dashboard/widget-currently-reading.webp" alt="Currently Reading widget showing book covers with progress bars" class="img-sm img-bordered" />
+<img src="/images/dashboard/card-currently-reading.webp" alt="Currently Reading card showing Snow Crash with 3h 12m left and a Continue button" class="img-md img-bordered" />
 
-Books you have opened and are actively working through, sorted by most recently read. Each entry shows the cover, title, and a progress bar. Clicking a book jumps straight into the reader at your last position.
+A book you have open, with the time left to finish it. A book without a time estimate shows the percentage read instead. Once there is a week of reading to go on, a note such as **About 14 days** or **Done by Friday** says when you are likely to finish.
 
-### Reading Streak
-
-<img src="/images/dashboard/widget-reading-streak.webp" alt="Reading Streak widget showing streak count, best streak, and 7-day dot row" class="img-xs img-bordered" />
-
-Your current consecutive reading streak in days, your all-time best streak, and a dot row showing whether you read on each of the last 7 days. A filled dot is a day you read; an empty dot is a day you skipped.
-
-The streak increments when you record any reading session in a day. Missing a day resets the current streak to zero, though your best-streak record is never erased.
-
-### Reading Goal
-
-<img src="/images/dashboard/widget-reading-goal.webp" alt="Reading Goal widget showing a donut chart with yearly book count progress" class="img-xs img-bordered" />
-
-A donut chart showing your progress toward a yearly book count target. Set your goal by clicking the pencil icon on the widget - enter how many books you want to finish this year. Once set, the ring fills as you complete books. You can update the goal at any time.
-
-### Reading DNA
-
-<img src="/images/dashboard/widget-reading-dna.webp" alt="Reading DNA widget showing four trait bars and an archetype label" class="img-sm img-bordered" />
-
-Four horizontal bars that profile your reading habits:
-
-| Trait | What it measures |
-|-------|-----------------|
-| **Length** | Whether you tend to read short books, long books, or a mix |
-| **Variety** | How wide a range of genres and formats you read |
-| **Rhythm** | How consistently you read day-to-day |
-| **Time** | Whether you read in the morning, afternoon, or evening |
-
-Below the bars, a one-line archetype label summarizes your overall profile (for example, "Steady Eclectic Explorer"). The widget shows how many books were analyzed to produce the scores.
-
-### Monthly Challenge
-
-<img src="/images/dashboard/widget-monthly-challenge.webp" alt="Monthly Challenge widget showing a challenge description and progress bar" class="img-xs img-bordered" />
-
-A challenge for the current month with a progress bar. Each month BookOrbit picks a challenge algorithmically based on your reading stats and library - for example: finish a book under 200 pages, read a book from a genre you haven't touched recently, or complete a book you've had in progress for over a month. The same challenge stays in place all month and a new one is chosen at the start of the next.
-
-Progress updates automatically as you read.
+The arrows step through up to ten open books, and small covers of the others switch the book shown when there is room. **Continue** opens the reader at your place. **Listen** appears for books that have both a readable file and an audiobook.
 
 ### Highlight of the Day
 
-<img src="/images/dashboard/widget-highlight-of-the-day.webp" alt="Highlight of the Day widget showing a quote from a book with the title and chapter" class="img-sm img-bordered" />
+<img src="/images/dashboard/card-highlight-of-the-day.webp" alt="Highlight of the Day card showing a quote from Moby Dick with the book title and author" class="img-md img-bordered" />
 
-A random annotation from your reading history, shown with the book title and the chapter where it appears. Clicking the widget opens the book at that annotation. The selection rotates daily. See [Annotations & Highlights](/annotations) for the full annotation workspace.
+One of your own highlights, chosen for the day. The refresh icon shows another one when you have more than one, up to ten. Long quotes are shortened; click the text to read it in full. The book row opens the book at that highlight. See [Annotations](/annotations) for how highlights are made.
 
-If you have no annotations yet, this widget stays empty until you make your first highlight.
+### Reading Goal
 
-### Neglected Gems
+<img src="/images/dashboard/card-reading-goal.webp" alt="Reading Goal card showing 117 books finished, a wall of covers, and the note Goal of 12 met" class="img-md img-bordered" />
 
-<img src="/images/dashboard/widget-neglected-gems.webp" alt="Neglected Gems widget showing a stalled book with days since last opened" class="img-xs img-bordered" />
+The header shows the year, for example **2026 Goal**. The wall holds the covers of books you finished this year, with dashed slots for the books still to go.
 
-A book you started and then left untouched - with the number of days since you last opened it. The widget cycles through all your neglected in-progress books one at a time. You can click **Add to queue** directly from the widget to mark it as something you still intend to read, without having to open it.
+**Set goal**, or the pencil icon once a goal exists, opens a **Books per year** field that takes a number from 1 to 999. The goal is saved to your account. A line such as **135 by New Year** projects the year at your current pace and only appears when it is higher than what you have finished. Clicking the wall opens your reading history for that year.
 
-### Reading Rhythm
+### Pick for Me
 
-<img src="/images/dashboard/widget-reading-rhythm.webp" alt="Reading Rhythm widget showing a 28-day bar chart of reading activity" class="img-sm img-bordered" />
+<img src="/images/dashboard/card-pick-for-me.webp" alt="Pick for Me card suggesting a book with the reason Short enough for one evening and Start and Again buttons" class="img-md img-bordered" />
 
-A bar chart of your reading time for each of the last 28 days. Taller bars mean more reading time that day. The average reading time per active day is shown below the chart. Empty bars are days with no recorded sessions.
+A suggestion for a book you have never opened, with the reason in plain words, such as **Short enough for one evening**. Suggestions come from the next book of a series you are reading, your Want to Read list, the book that has waited longest, highly rated books and short books. Only books with a cover are suggested, and magazines never are.
 
-### Diversity Score
+**Start** opens the reader. **Again** shows the next suggestion, and the header counts them (**1 of 5**). When every book has been opened the card says so.
 
-<img src="/images/dashboard/widget-diversity-score.webp" alt="Diversity Score widget showing a 0-100 score with four sub-bars and a plain-English label" class="img-xs img-bordered" />
+### Streak
 
-A score from 0 to 100 measuring how varied your reading is across four dimensions: genre, author, publication era, and language. Four sub-bars break down where your score comes from. A label describes the result in plain English. Requires at least 3 completed books to calculate.
+<img src="/images/dashboard/card-reading-streak.webp" alt="Streak card showing 9 days in a row, the best streak, and a heatmap of recent weeks" class="img-md img-bordered" />
 
-### Library Overview
+Listed as **Reading Streak** in the editor. It shows how many days in a row you have read, your best streak, and a heatmap of recent weeks, as many as fit up to a year. The line under the number reads **Today is counted**, or **Read today to make it 10** when today has no reading yet. Hover a day for details; nothing on the card is clickable.
 
-<img src="/images/dashboard/widget-library-overview.webp" alt="Library Overview widget showing total books, authors, series, and storage used" class="img-sm img-bordered" />
+### Your Authors
 
-Your library by the numbers - total books, authors, series, and total storage used. Clicking any stat navigates to the relevant section. A callout at the bottom shows how many books were added to your accessible libraries this year.
+<img src="/images/dashboard/card-your-authors.webp" alt="Your Authors card showing five author portraits and the covers of one author's books, two tagged Unread" class="img-md img-bordered" />
 
-### Year Projection
+Up to five authors, chosen by how many of their books you have opened, or by how many you own until you have opened any. Authors with several books and a portrait come first.
 
-<img src="/images/dashboard/widget-year-projection.webp" alt="Year Projection widget showing estimated books, pages, and hours by end of year" class="img-xs img-bordered" />
+Click a portrait to switch author. The name opens the author page. The covers underneath put unread books first, tagged **Unread**, and the line at the side counts them (**2 unread of 11**).
 
-At your current pace, how many books, pages, and hours of reading will you accumulate by the end of the year? The widget shows books completed so far this year alongside days remaining and a trend indicator (up, down, or stable) based on your recent pace vs your earlier pace.
+### Your Week
 
-### The Long Wait
+<img src="/images/dashboard/card-your-week.webp" alt="Your Week card showing seven days as stacked covers with the minutes read on each day" class="img-md img-bordered" />
 
-<img src="/images/dashboard/widget-long-wait.webp" alt="The Long Wait widget showing the oldest unread book with a day count" class="img-xs img-bordered" />
+The last seven days as stacked covers, up to three books a day, with the time read on each day. The header compares the week with the one before, for example **1h 36m, 5h 38m less than last**. A day opens your reading history.
 
-The book that has been sitting unread in your library the longest - with the day count front and center. A nudge to finally open it. Clicking **Start Reading** opens the book in the reader if the file is available; if not, it navigates to the book detail page.
+### Time to Read
+
+<img src="/images/dashboard/card-time-to-read.webp" alt="Time to Read card with 15m, 30m, 1h and 2h buttons and three books, two with Finish it buttons" class="img-md img-bordered" />
+
+Answers the question of what can be finished tonight. Pick a sitting of **15m**, **30m**, **1h** or **2h**. The card lists three books: the ones that fit in the sitting first, each with a **Finish it** chip, then books that a sitting would move forward by a percentage (**+12%**) with the time **left after**. Books come from the ones you have open, plus short books you have not started. A row opens the reader.
+
+The sitting length is remembered in this browser only.
+
+### Your Series
+
+<img src="/images/dashboard/card-your-series.webp" alt="Your Series card showing the Harry Potter series with seven covers and a Continue button" class="img-md img-bordered" />
+
+One series at a time, taken from series where you own more than one book. Series you are reading come first. The arrows move between them (**1 of 5**).
+
+The line under the title says where you are (**Reading book 2 · 1 of 7 read**, or **Book 4 is next**), and the word follows the series, so a manga series says volume. Books you do not own appear as dashed slots with an **N missing** tally. **Continue** or **Start** opens the reader, and a finished series offers **Open series**.
+
+### Cards that start switched off
+
+- **Monthly Challenge**: one small goal for the month, such as **Under 200 pages** or **A genre new to you**, with covers of books that would meet it. The header shows the month, for example **December Challenge**.
+- **Where Were We**: a three-line recap of the last chapters before the place where you stopped, for the book you read most recently. It works for EPUB books and needs an administrator to turn on AI, see [AI features](/ai/overview). Without AI the card says so.
+- **On Its Way**: up to three of your [book requests](/book-requests) with their state, from **Waiting for approval** to **Ready to read**. It is only offered to people who can request books and hides itself when nothing is coming.
+
+### Get Started
+
+New accounts under 30 days old see a **Get Started** card until every step is done or the card is closed. The steps are:
+
+1. **Open your first book**
+2. **Set a reading goal**, shown only while the Reading Goal card is on the page
+3. **Connect your e-reader**, shown to people who may use [Kobo](/kobo) or [KOReader](/koreader) sync
+4. **Get the mobile app**, which offers the App Store and Google Play
+
+The header counts the steps done. **Close Get Started** hides the card for good on your account.
 
 ## Shelves
 
-Shelves are the horizontal book rows below the widgets. Each shelf shows up to 20 covers. Click any cover to open the book.
+<img src="/images/dashboard/shelf-recently-added.webp" alt="Recently Added shelf with magazine covers, several stacked with a badge counting the new issues" class="img-lg img-bordered" />
 
-<img src="/images/dashboard/customize-shelves.webp" alt="Customize Dashboard panel showing the Shelves tab with three shelves and an Add shelf button showing 3/6" class="img-xs img-bordered" />
+| Shelf | What it shows |
+|-------|---------------|
+| **Discover Something New** | A random pick of books you have not started |
+| **Recently Added** | The newest books in your libraries. Issues of one magazine that arrived together collapse into a stack such as **6 new issues** |
+| **Continue Reading** | Books you are in the middle of, most recently read first |
+| **Continue Listening** | Audiobooks you are in the middle of |
+| **Want to Read** | Books you marked as Want to Read |
+| **Up Next in Series** | The next book in each series you have been reading |
+| **Smart Scope** | Any of your [Smart Scopes](/smart-scopes), titled with the scope's name |
 
-### Shelf types
+A new account shows **Discover Something New**, **Recently Added**, **Continue Reading** and **Continue Listening**. **Want to Read** and **Up Next in Series** start switched off. **Continue Reading** and **Continue Listening** stay hidden until there are books to continue, which is three on an account that has never saved its own arrangement. A shelf with no books is never shown.
 
-| Type | What it shows |
-|------|---------------|
-| **Continue Reading** | Books you've started but not finished, sorted by most recently read |
-| **Recently Added** | The latest books added across all your accessible libraries |
-| **Discover Something New** | A random selection from your library - reshuffled on each page load |
-| **Smart Scope** | Any saved Smart Scope from your sidebar, shown as a shelf row |
+Each shelf shows one, two or three rows of covers, with two at most on a phone. When a shelf holds more than fits, **See all** and **Show less** open it in place, and on wider screens arrows appear when you hover over it. The **See all** link of a Smart Scope shelf opens the scope.
 
-### Adding and removing shelves
+You can have up to eight shelves. Each shelf type can be on the page once, and each Smart Scope once.
 
-You can have up to **6 shelves** at once. Click **Add shelf** to add a new one, choose its type from the dropdown, and save. Each shelf can be enabled or disabled independently without deleting it. The minimum is one shelf - the last shelf cannot be removed.
+<img src="/images/dashboard/shelf-discover-something-new.webp" alt="Discover Something New shelf with five book covers" class="img-lg img-bordered" />
 
-The Smart Scope shelf type lets you bring any saved filter directly onto the dashboard. After selecting Smart Scope as the type, a second dropdown appears to pick which scope to use. The shelf label automatically takes the scope's name.
+## Customizing the dashboard
+
+Click **Customize dashboard** at the top right of the page. Every card and shelf gets a grip and an X, and an **Edit your dashboard** tray opens at the bottom with everything you can still add.
+
+<img src="/images/dashboard/edit-your-dashboard.webp" alt="The dashboard in editing mode, with a grip and an X on each card and the Edit your dashboard tray along the bottom" class="img-bordered" />
+
+- **Remove** a card or shelf with its X.
+- **Add** one from the tray: click its **Add** button, or drag it onto the page.
+- **Move** a card or shelf by its grip. With the keyboard, focus the grip and use the arrow keys. On a touch screen, press and hold first.
+- **Rows** of a shelf are set with its **1**, **2** and **3** buttons.
+- **Smart Scope** in the tray opens a menu of your scopes that are not on the page yet.
+
+**Options** in the tray holds settings for the whole dashboard:
+
+- **Dashboard libraries**: **All accessible libraries**, or a chosen set. At least one library must stay selected. The cards and shelves reload for the new set.
+- **Shelf layout**: **Wide rows**, or **Two columns** where shelves can sit side by side. Two columns is the default and only applies when the window is wide enough for three card columns. Audiobook shelves never share a row with book shelves.
+- **Sync shelves across sessions**: saves your shelves to your account instead of this browser.
+
+**Reset to default** restores the nine default cards and four default shelves, with Two columns. It leaves the library selection, your reading goal and the sync setting alone. Nothing is saved until **Done**, and **Cancel** discards the changes. Leaving the page with unsaved changes asks first. On a narrow screen the editor becomes a list.
+
+### Where settings are saved
+
+| Setting | Saved in |
+|---------|----------|
+| Which cards are on, their order, dashboard libraries, reading goal, Get Started closed | Your account, so it follows you to other devices |
+| Shelves and their order | This browser, unless **Sync shelves across sessions** is on |
+| Sitting length on Time to Read | This browser |
 
 :::tip
-Shelf preferences are stored in your browser, not your account. If you log in from a different browser or device you will see the default shelves until you reconfigure them there.
+A different browser or a private window shows the default shelves until the shelves are synced or set up again there.
 :::
+
+### If you used the earlier dashboard
+
+The web dashboard no longer offers Reading DNA, Neglected Gems, Reading Rhythm, Diversity Score, Library Overview, Year Projection and The Long Wait. A saved layout keeps the cards that still exist and drops the rest. The year projection now appears on the Reading Goal card as a line such as **135 by New Year**.
