@@ -46,6 +46,7 @@ export default defineConfig({
             { label: 'What is BookOrbit?', slug: 'what-is-bookorbit' },
             { label: 'A Day with BookOrbit', slug: 'my-workflow' },
             { label: 'Installation', slug: 'installation' },
+            { label: 'Mobile Apps', slug: 'mobile-apps' },
             { label: 'Creating a Library', slug: 'creating-a-library' },
             { label: 'Adding Books', slug: 'adding-books' },
           ],

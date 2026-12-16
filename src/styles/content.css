@@ -294,3 +294,18 @@ img.starlight-image-zoom-image:hover {
     box-shadow: none;
   }
 }
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sl-markdown-content .store-badges a {
+  display: block;
+  line-height: 0;
+}
+.sl-markdown-content .store-badges img {
+  width: auto;
+  height: 40px;
+  margin: 0;
+}

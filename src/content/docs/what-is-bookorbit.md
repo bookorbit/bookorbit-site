@@ -39,6 +39,15 @@ A widget-based dashboard gives you an at-a-glance view of your reading life: cur
 | **Library Dock** | Staging area for incoming files - review metadata before filing, or give a library its own dock that files for you |
 | **OIDC / SSO** | Connect multiple providers simultaneously (Authelia, Keycloak, Authentik, and others) |
 
+## Mobile apps
+
+The official apps connect to your own BookOrbit server.
+
+| Get the app | Devices | Server version |
+|-------------|---------|----------------|
+| [App Store](https://apps.apple.com/app/id6811807346) | iPhone, iPad, Apple Watch | v3.0.0 or later |
+| [Google Play](https://play.google.com/store/apps/details?id=app.bookorbit.reader) | Android | v3.8.0 or later recommended |
+
 ## Built for self-hosting
 
 BookOrbit runs as a Docker deployment with a standard PostgreSQL backend. Metadata enrichment, search indexing, and file scanning all run locally. No external services are required unless you configure them.
