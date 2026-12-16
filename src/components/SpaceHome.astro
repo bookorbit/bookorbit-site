@@ -7,6 +7,14 @@ const DEMO_URL =
   'https://demo.bookorbit.app/magic?token=2d92cb900e184cf0eb8b11f72cffc6011673d1016e1b300d750eb3d76abc1572'
 const REPO_URL = 'https://github.com/bookorbit/bookorbit'
 
+interface Shot {
+  label: string
+  file: string
+  height: number
+  alt: string
+  widths?: number[]
+}
+
 const features = [
   {
     name: 'Docker deployment',
@@ -57,7 +65,8 @@ const features = [
    (see RESPONSIVE in scripts/optimize-images.js). */
 const HERO_WIDTHS = [800, 1200, 2000]
 
-const shots = [
+const shots = (
+  [
   /* Land on the product, then browse it */
   {
     label: 'Dashboard',
@@ -66,113 +75,88 @@ const shots = [
     height: 692,
     alt: 'BookOrbit dashboard with the book in progress, a quote of the day, a reading goal and streak, and shelves of book covers and magazines',
   },
-  /* Zoom into one book and how its metadata is built */
+  {
+    label: 'Library',
+    file: 'library-grid',
+    height: 696,
+    alt: 'A library of 472 books shown as a wall of covers, with format filters along the top',
+  },
+  /* Zoom into one book, its series, and the magazines beside it */
   {
     label: 'Book Details',
     file: 'book-details',
     height: 696,
-    alt: 'A book details page with the cover, ratings from six metadata providers, genre tags, publisher and file details, per-format progress, and a similar books shelf',
-  },
-  {
-    label: 'Edit Metadata',
-    file: 'edit-metadata',
-    height: 696,
-    alt: 'The metadata editor with per-field locks, provider IDs, series and publisher fields, and a rich text description',
-  },
-  {
-    label: 'KOReader Plugin',
-    file: 'koreader-plugin',
-    height: 696,
-    alt: 'The BookOrbit plugin running on an e-ink device, showing the reading dashboard, the all-books grid, and a book page with a download button',
-  },
-  /* Back out to the author and the series it sits in */
-  {
-    label: 'Authors',
-    file: 'authors-grid',
-    height: 696,
-    alt: 'The authors browser as a grid of author portraits with book counts',
+    alt: 'The Project Hail Mary page with its cover, provider ratings, genre tags, reading progress and sessions, and more books by the author',
   },
   {
     label: 'Series',
     file: 'series-detail',
     height: 696,
-    alt: 'A series page for The Chronicles of Narnia showing reading progress and all seven books in order',
+    alt: 'The Harry Potter series page with reading progress, the first book and its synopsis, and all seven books in order',
+  },
+  {
+    label: 'Magazines',
+    file: 'magazines',
+    height: 696,
+    alt: 'The magazines shelf, each title showing its latest issue stacked over earlier ones and how many issues have been read',
   },
   /* Read it, in each format */
   {
     label: 'Ebook Reader',
     file: 'ebook-reader',
     height: 696,
-    alt: 'The built-in ebook reader in two-page layout with the appearance panel open on text size, page colour, and fonts',
+    alt: 'The ebook reader on a two-page spread of Moby-Dick with the settings panel open on text size, page colour and font',
   },
   {
     label: 'Comics Reader',
     file: 'comics-reader',
     height: 696,
-    alt: 'The comics reader on a two-page spread with the settings panel open on fit mode, page view, and spread alignment',
+    alt: 'The comics reader showing a full page of Absolute Batman',
   },
   {
     label: 'Audiobook Player',
     file: 'audiobook-player',
     height: 696,
-    alt: 'The audiobook player showing cover art, chapter title, scrub bar, and speed, chapters, volume, and sleep controls',
+    alt: 'The audiobook player for Circe with the cover, chapter, scrub bar, and speed, chapters, volume and sleep controls',
   },
   /* What reading leaves behind */
   {
     label: 'Annotations',
     file: 'annotations',
     height: 696,
-    alt: 'The annotations hub listing highlights and notes from web and KOReader, each tied to a book, chapter, and page',
+    alt: 'The annotations hub listing highlights and notes by date, with counts by colour, by source and by shelf alongside',
   },
   {
-    label: 'Reading Log',
-    file: 'reading-log',
+    label: 'Reading History',
+    file: 'reading-history',
     height: 696,
-    alt: 'A book reading log with progress journey chart, activity calendar, reading history, and recorded sessions',
+    alt: 'Reading history for 2026 as a wall of finished book covers, with yearly totals, reads by month and records alongside',
   },
   /* Step back out to the numbers */
   {
     label: 'Reading Stats',
     file: 'reading-stats',
     height: 696,
-    alt: 'Personal reading statistics with a yearly heatmap, peak reading hours, favourite days, and a completion funnel',
-  },
-  {
-    label: 'Analytics',
-    file: 'reading-analytics',
-    height: 696,
-    alt: 'Reading analytics with pace against goal, completion latency, a 24-hour reading clock, and genre reading time',
+    alt: 'Personal reading statistics with time read, books finished against the goal, a calendar of reading days, and reading rhythm by hour and day',
   },
   {
     label: 'Library Stats',
     file: 'library-stats',
     height: 696,
-    alt: 'Library statistics with integrity and freshness gauges, format distribution, metadata scores, and a genre treemap',
+    alt: 'Library statistics with metadata health scores, what books are missing, how formats split across libraries, and where the storage goes',
   },
   {
     label: 'Achievements',
     file: 'achievements',
     height: 696,
-    alt: 'The achievements page with tiered reading and library badges marked earned, in progress, or locked',
+    alt: 'The achievements page with the latest unlock, counts by tier, the badges closest to unlocking, and reading badges earned or locked',
   },
-  /* Set it up and reach the devices */
-  {
-    label: 'Metadata Rules',
-    file: 'metadata-field-rules',
-    height: 696,
-    alt: 'Metadata field rules assigning provider priority and a merge strategy to each field such as title, cover, and authors',
-  },
-  {
-    label: 'KOReader Sync',
-    file: 'koreader-sync',
-    height: 696,
-    alt: 'KOReader sync settings with connection status, plugin server URL, plugin download, and registered devices',
-  },
-].map(shot => ({
+  ] as Shot[]
+).map(shot => ({
   ...shot,
   src: `/images/home/${shot.file}.webp`,
-  /* Its own width rather than a srcset step: the viewer's rail shows all
-     seventeen at once, and the 800 would be eight times the pixels it can use */
+  /* Its own width rather than a srcset step: the viewer's rail shows every
+     shot at once, and the 800 would be eight times the pixels it can use */
   thumb: `/images/home/${shot.file}-320.webp`,
   srcset: (shot.widths ?? HERO_WIDTHS)
     .map(w => `/images/home/${shot.file}${w === 1200 ? '' : `-${w}`}.webp ${w}w`)
@@ -773,7 +757,7 @@ const shots = [
     document.addEventListener('visibilitychange', () => hold('hidden', document.hidden))
 
     /* On the phone layout the hero sits above a scrollable page - no point
-       burning through seventeen screens nobody is looking at */
+       burning through every screen nobody is looking at */
     if (stage && 'IntersectionObserver' in window) {
       new IntersectionObserver(
         entries => hold('offscreen', !entries[entries.length - 1].isIntersecting),
@@ -843,7 +827,7 @@ const shots = [
         }
         if (lbLabel) lbLabel.textContent = tabs[index].getAttribute('aria-label') ?? ''
         if (lbCount) lbCount.textContent = `${index + 1} / ${total}`
-        /* Roving tabindex so the rail is one tab stop rather than seventeen;
+        /* Roving tabindex so the rail is one tab stop rather than one per shot;
            the dialog's own arrow keys are what walk it */
         thumbs.forEach((thumb, i) => {
           const selected = i === index

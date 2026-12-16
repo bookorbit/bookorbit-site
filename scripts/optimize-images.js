@@ -20,33 +20,40 @@ const SECTION_QUALITY = {
 // Extra widths emitted for a srcset, keyed by path relative to ORIGINALS_DIR.
 // The MAX_WIDTH file is always produced as well.
 // 320 is the lightbox's thumbnail rail rather than a srcset step - the strip
-// shows all seventeen at once, and the 800 would be eight times the pixels it
+// shows every slide at once, and the 800 would be eight times the pixels it
 // can use.
 const HERO_WIDTHS = [320, 800, 2000]
+// App screenshots in the hero gallery
+const HERO_APP_SHOTS = [
+  'library-grid',
+  'book-details',
+  'series-detail',
+  'magazines',
+  'ebook-reader',
+  'comics-reader',
+  'audiobook-player',
+  'annotations',
+  'reading-history',
+  'reading-stats',
+  'library-stats',
+  'achievements',
+]
 const RESPONSIVE = {
   'home/dashboard-overview.png': [320, 800, 1600, 2000],
-  ...Object.fromEntries(
-    [
-      'book-details',
-      'annotations',
-      'series-detail',
-      'library-stats',
-      'achievements',
-      'metadata-field-rules',
-      'koreader-sync',
-      'edit-metadata',
-      'reading-log',
-      'reading-stats',
-      'reading-analytics',
-      'authors-grid',
-      'ebook-reader',
-      'audiobook-player',
-      'comics-reader',
-      // Padded to the gallery's 1200x696 ratio with transparent bands; the
-      // source device shot is shorter than every other screen here.
-      'koreader-plugin',
-    ].map(name => [`home/${name}.png`, HERO_WIDTHS]),
-  ),
+  ...Object.fromEntries(HERO_APP_SHOTS.map(name => [`home/${name}.png`, HERO_WIDTHS])),
+}
+
+// The app's grey surfaces read as washed out against the landing page's deep
+// navy, so its screenshots get their black point lowered, a little contrast and
+// a little saturation. The originals stay as captured.
+const HERO_TONE = { black: 5, contrast: 1.04, saturation: 1.07 }
+const TONED = new Set(['home/dashboard-overview.png', ...HERO_APP_SHOTS.map(name => `home/${name}.png`)])
+
+function applyTone(img, { black, contrast, saturation }) {
+  const stretch = 255 / (255 - black)
+  const a = stretch * contrast
+  const b = -black * stretch * contrast + 128 * (1 - contrast)
+  return img.linear([a, a, a], [b, b, b]).modulate({ saturation })
 }
 
 async function getSubdirs(dir) {
@@ -67,10 +74,11 @@ async function shouldProcess(srcPath, destPath) {
   return srcStat.mtimeMs > destStat.mtimeMs
 }
 
-async function processFile(srcPath, destPath, width = MAX_WIDTH, quality = QUALITY) {
+async function processFile(srcPath, destPath, width = MAX_WIDTH, quality = QUALITY, tone = null) {
   const img = sharp(srcPath)
   const meta = await img.metadata()
-  const pipeline = meta.width > width ? img.resize(width) : img
+  const resized = meta.width > width ? img.resize(width) : img
+  const pipeline = tone ? applyTone(resized, tone) : resized
   await pipeline.webp({ quality }).toFile(destPath)
   const [srcStat, destStat] = await Promise.all([stat(srcPath), stat(destPath)])
   const saved = (((srcStat.size - destStat.size) / srcStat.size) * 100).toFixed(0)
@@ -92,10 +100,11 @@ async function run() {
     const key = path.relative(ORIGINALS_DIR, srcPath).split(path.sep).join('/')
     const quality = SECTION_QUALITY[key.split('/')[0]] ?? QUALITY
     const destPath = path.join(destDir, `${name}.webp`)
+    const tone = TONED.has(key) ? HERO_TONE : null
 
     if (await shouldProcess(srcPath, destPath)) {
       await mkdir(destDir, { recursive: true })
-      await processFile(srcPath, destPath, MAX_WIDTH, quality)
+      await processFile(srcPath, destPath, MAX_WIDTH, quality, tone)
       processed++
     }
 
@@ -103,7 +112,7 @@ async function run() {
       const variantPath = path.join(destDir, `${name}-${width}.webp`)
       if (await shouldProcess(srcPath, variantPath)) {
         await mkdir(destDir, { recursive: true })
-        await processFile(srcPath, variantPath, width, quality)
+        await processFile(srcPath, variantPath, width, quality, tone)
         processed++
       }
     }
