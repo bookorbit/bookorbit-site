@@ -23,7 +23,7 @@ const SECTION_QUALITY = {
 // shows every slide at once, and the 800 would be eight times the pixels it
 // can use.
 const HERO_WIDTHS = [320, 800, 2000]
-// App screenshots in the hero gallery
+// App screenshots in the hero gallery, as opposed to the designed device slides
 const HERO_APP_SHOTS = [
   'library-grid',
   'book-details',
@@ -40,7 +40,12 @@ const HERO_APP_SHOTS = [
 ]
 const RESPONSIVE = {
   'home/dashboard-overview.png': [320, 800, 1600, 2000],
-  ...Object.fromEntries(HERO_APP_SHOTS.map(name => [`home/${name}.png`, HERO_WIDTHS])),
+  ...Object.fromEntries(
+    [...HERO_APP_SHOTS, 'mobile-iphone', 'mobile-android', 'mobile-watch'].map(name => [
+      `home/${name}.png`,
+      HERO_WIDTHS,
+    ]),
+  ),
 }
 
 // The app's grey surfaces read as washed out against the landing page's deep

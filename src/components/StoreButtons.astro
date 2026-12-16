@@ -1,0 +1,117 @@
+---
+/* The mobile apps, as one pill in the hero's call-to-action row: iOS on one
+   side, Android on the other, behind a hairline that sets them apart from the
+   web app's own buttons. */
+const IOS_APP_URL = 'https://apps.apple.com/app/id6811807346'
+const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=app.bookorbit.reader'
+
+/* Taken from Apple's own App Store badge artwork */
+const APPLE_LOGO =
+  '<path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z"/><path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/>'
+---
+
+<span class="sb">
+  <span class="sb-divider" aria-hidden="true"></span>
+  <span class="sb-pill">
+    <a class="sb-half" href={IOS_APP_URL} target="_blank" rel="noopener" aria-label="Download BookOrbit on the App Store">
+      <svg class="sb-apple" viewBox="7.6 8.4 20 23" fill="currentColor" aria-hidden="true" set:html={APPLE_LOGO} />
+      <span class="sb-label">iOS</span>
+    </a>
+    <span class="sb-pill-line" aria-hidden="true"></span>
+    <a class="sb-half" href={ANDROID_APP_URL} target="_blank" rel="noopener" aria-label="Get BookOrbit on Google Play">
+      <img class="sb-play" src="/badges/google-play-logo.png" alt="" width="101" height="112" />
+      <span class="sb-label">Android</span>
+    </a>
+  </span>
+</span>
+
+<style>
+  .sb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* Fades out at both ends so it reads as a seam, not a rule */
+  .sb-divider {
+    align-self: stretch;
+    width: 1px;
+    margin: 0 4px 0 2px;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.32), transparent);
+  }
+  .sb-pill {
+    display: inline-flex;
+    align-items: stretch;
+    height: var(--sh-cta-h);
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#0a0f26, #0a0f26) padding-box,
+      linear-gradient(118deg, #60a5fa, #22d3ee 52%, #34d399) border-box;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+    overflow: hidden;
+    transition: box-shadow 0.18s;
+  }
+  .sb-pill:hover {
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.36);
+  }
+  .sb-half {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.16s;
+  }
+  .sb-half:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .sb-half:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: -3px;
+  }
+  .sb-apple {
+    width: 17px;
+    height: 20px;
+    flex: none;
+  }
+  .sb-play {
+    width: 16px;
+    height: auto;
+    flex: none;
+  }
+  .sb-pill-line {
+    width: 1px;
+    margin: 9px 0;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Labels where the row has room for them, logos alone where it does not */
+  @container sh-ctas (min-width: 401px) and (max-width: 459px) {
+    .sb-label {
+      display: none;
+    }
+    .sb-half {
+      padding: 0 14px;
+    }
+  }
+
+  /* Too narrow for one row: the pill takes a line of its own */
+  @container sh-ctas (max-width: 400px) {
+    .sb {
+      flex-basis: 100%;
+    }
+    .sb-divider {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-pill,
+    .sb-half {
+      transition: none;
+    }
+  }
+</style>
