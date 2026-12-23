@@ -126,12 +126,13 @@ The header counts the steps done. **Close Get Started** hides the card for good 
 | **Want to Read** | Books you marked as Want to Read |
 | **Up Next in Series** | The next book in each series you have been reading |
 | **Smart Scope** | Any of your [Smart Scopes](/smart-scopes), titled with the scope's name |
+| **Collection** | Any [collection](/collections) you can see, titled with the collection's name, in the order its books were added |
 
 A new account shows **Discover Something New**, **Recently Added**, **Continue Reading** and **Continue Listening**. **Want to Read** and **Up Next in Series** start switched off. **Continue Reading** and **Continue Listening** stay hidden until there are books to continue, which is three on an account that has never saved its own arrangement. A shelf with no books is never shown.
 
-Each shelf shows one, two or three rows of covers, with two at most on a phone. When a shelf holds more than fits, **See all** and **Show less** open it in place, and on wider screens arrows appear when you hover over it. The **See all** link of a Smart Scope shelf opens the scope.
+Each shelf shows one, two or three rows of covers, with two at most on a phone. When a shelf holds more than fits, **See all** and **Show less** open it in place, and on wider screens arrows appear when you hover over it. The **See all** link of a Smart Scope or Collection shelf opens that scope or collection.
 
-You can have up to eight shelves. Each shelf type can be on the page once, and each Smart Scope once.
+You can have up to eight shelves. Each shelf type can be on the page once, and each Smart Scope and each collection once. A shelf follows its Smart Scope or collection when that is renamed, and leaves the page when it is deleted or no longer shared with you.
 
 <img src="/images/dashboard/shelf-discover-something-new.webp" alt="Discover Something New shelf with five book covers" class="img-lg img-bordered" />
 
@@ -145,7 +146,7 @@ Click **Customize dashboard** at the top right of the page. Every card and shelf
 - **Add** one from the tray: click its **Add** button, or drag it onto the page.
 - **Move** a card or shelf by its grip. With the keyboard, focus the grip and use the arrow keys. On a touch screen, press and hold first.
 - **Rows** of a shelf are set with its **1**, **2** and **3** buttons.
-- **Smart Scope** in the tray opens a menu of your scopes that are not on the page yet.
+- **Smart Scope** and **Collection** in the tray each open a menu of the ones that are not on the page yet.
 
 **Options** in the tray holds settings for the whole dashboard:
 
