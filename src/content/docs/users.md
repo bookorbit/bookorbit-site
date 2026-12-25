@@ -80,6 +80,18 @@ Create links with a purpose, not a generic name: `Living room tablet`, `Summer g
 
 Treat the URL exactly like a password. Anyone who has it can sign in as the shared account. If it is forwarded, exposed, or simply no longer needed, pause it to close the door temporarily or revoke it permanently. Either action ends the shared account's active sessions; revocation cannot be undone. A user can have at most 25 active, unexpired links.
 
+### Protect a public magic link
+
+Sometimes a link has to be public, for example a guest library you share in a forum post. Anyone can open a public link, including bots. BookOrbit can ask each browser to pass a Cloudflare Turnstile check before a magic link signs it in.
+
+1. In the Cloudflare dashboard, add a Turnstile widget in **Managed** mode and list your BookOrbit hostname on it.
+2. Set three environment variables on the server: `MAGIC_LINK_TURNSTILE_HOSTNAME` (the hostname only, such as `books.example.com`), `MAGIC_LINK_TURNSTILE_SITE_KEY` and `MAGIC_LINK_TURNSTILE_SECRET_KEY`. With Docker secrets, use `MAGIC_LINK_TURNSTILE_SECRET_KEY_FILE` for the secret instead.
+3. Restart BookOrbit. It refuses to start if only some of the three are set.
+
+From then on, opening a magic link loads Cloudflare's check in the browser. Most visitors never see it; some are asked to tick a box. The server sends the result to Cloudflare, which confirms it once and only for your hostname, and only then signs the browser in. If Cloudflare cannot be reached, the sign-in fails rather than letting the browser in without the check.
+
+The check applies to magic-link sign-ins in the web app only. Password and SSO sign-ins, and browsers that are already signed in, are not affected.
+
 ## Permissions reference
 
 Permissions are grouped in the account editor.

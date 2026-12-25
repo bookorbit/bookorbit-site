@@ -53,6 +53,25 @@ Two options below the field table are worth enabling for most setups:
 - **Combine genres from all providers** - merges genres across every enabled provider instead of stopping at the first result
 - **Store provider IDs** - saves external identifiers (Google Books ID, Goodreads ID, ASIN, etc.) on each book, making future fetches more accurate
 
+### Audiobook sources on ebooks
+
+Audible, AudNexus and Libro.fm describe audiobooks, so by default they answer only for books with audio, including read-along EPUBs. Putting them first in a field's list does not affect your ebooks.
+
+Their genres can still suit an ebook. To use them, turn on **Also use audiobook sources for ebooks** under **Advanced Fetch Behavior**, then add at least one of the three to the **Genres**, **Series name** or **Series index** field. The default rules do not list them there.
+
+On an ebook, they then supply two things:
+
+- **Genres** - added after the genres the book already has and those from other providers. If you set **Maximum genres per book**, theirs are dropped first. A Genres rule that only fills empty fields still skips books that have genres.
+- **Series** - filled in when the book has no series and no other provider knows it. If only the number is missing, it is taken only from the same series.
+
+They never replace a value on an ebook, and never supply anything else, such as a title, description, cover or Audible ID. They are not asked about comics.
+
+The option is global, and covers **Auto-fill**, auto-fetch and Library Dock lookups. A manual **Search** can ask these sources about any book, with the option on or off.
+
+:::note
+This option needs BookOrbit v3.14.0 or later.
+:::
+
 ### Library overrides
 
 <img src="/images/metadata/library-overrides.webp" alt="Metadata library overrides list" class="img-lg img-bordered" />
