@@ -7,7 +7,7 @@ A story guide is a who's who for a book. The server reads the book once, finds e
 
 The guide is built ahead of time and stored on the server, so reading with it does not call the AI provider and costs nothing. It is also shared: one build serves everyone on the server who can read that book.
 
-From the next BookOrbit release, a guide also works on your other copies of the book, and can be exported to a file and imported on another server. See [Sharing Story Guides](/ai/share-story-guides).
+A guide also works on your other copies of the book. See [Sharing Story Guides](/ai/share-story-guides).
 
 Story guides power **Constellations** in the BookOrbit app for iPhone. [Constellations & Reading Help](/ai/ios) shows them from the reader's side; this page is for the person who builds them.
 
