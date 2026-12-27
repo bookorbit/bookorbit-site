@@ -28,11 +28,11 @@ When you are away from home, the app can only reach your server if the server is
 
 ## iPhone and iPad
 
-<img src="/images/mobile-apps/iphone-app-gallery.webp" alt="Ten BookOrbit iPhone screens showing Home, the library, reader themes, Read Along, audiobook playback, a comic page, Constellations, achievements, Year in Review, and book requests" />
+<img src="/images/mobile-apps/iphone-app-gallery.webp" alt="Ten BookOrbit iPhone screens showing Home, the library, reader themes, Read Along, audiobook playback, a comic page, Constellations, achievements, Year in Review, and Book Radar" />
 
 ## Android
 
-<img src="/images/mobile-apps/android-app-gallery.webp" alt="Eight BookOrbit Android screens showing Home, the library, reader themes, audiobook playback, Constellations, achievements, reading activity, and book requests" />
+<img src="/images/mobile-apps/android-app-gallery.webp" alt="Eight BookOrbit Android screens showing Home, the library, reader themes, audiobook playback, Constellations, achievements, reading activity, and Book Radar" />
 
 ## Apple Watch
 
