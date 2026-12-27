@@ -56,7 +56,7 @@ export default defineConfig({
           items: [
             { label: 'Library File Structure', slug: 'library-file-structure' },
             { label: 'Library Dock', slug: 'book-dock' },
-            { label: 'Book Requests', slug: 'book-requests' },
+            { label: 'Book Radar', slug: 'book-requests' },
             { label: 'Migration', slug: 'migration' },
           ],
         },

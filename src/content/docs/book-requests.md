@@ -1,27 +1,23 @@
 ---
-title: "Book Requests"
+title: "Book Radar"
 description: "Let people ask for books the library does not have, approve them, and fetch them from sources you choose."
 ---
 
 Sooner or later someone asks you for a book you do not have. On a shared instance that conversation happens somewhere outside BookOrbit: a message, a note, a list on a fridge. You go looking, you find something, and three days later you cannot remember whether you ever told them.
 
-**Requests** moves that conversation inside the app. Someone searches for a book, asks for it, and watches it arrive; you get a queue instead of a pile of messages. Once a request is approved, BookOrbit can fetch the book from sources you have chosen, hand it to a download client you already run, and file it in the right library, without anyone touching a file.
+**Book Radar** moves that conversation inside the app. Someone searches for a book, asks for it, and watches it arrive; you get a queue instead of a pile of messages. Once a request is approved, BookOrbit can fetch the book from sources you have chosen, hand it to a download client you already run, and file it in the right library, without anyone touching a file.
 
 The important word there is *chosen*. BookOrbit ships with no sources of its own. Nothing is bundled, nothing is switched on, and until you add something the request queue is exactly what it says on the label: a list of books people would like. What you connect it to is your decision and your responsibility.
-
-:::note
-The page is still labelled **Requests (Beta)** in the app. It works end to end, but expect the odd rough edge.
-:::
 
 ## Before you start
 
 Two permissions decide how much of this feature a person sees.
 
-**Request books** (`book_request_access`) is the floor: without it there is no Requests entry in the sidebar at all. With it, a person gets two tabs, one to ask for books and one to watch their own requests.
+**Request books** (`book_request_access`) is the floor: without it there is no Book Radar entry in the sidebar at all. With it, a person gets two tabs, one to ask for books and one to watch their own requests.
 
 **Manage book requests** (`manage_book_requests`) turns the page into a moderation queue: the **All requests** tab, the approve and reject buttons, the release picker, and deleting a settled request for everybody.
 
-Setting up the plumbing - sources, download clients, automation - needs **App settings** (`manage_app_settings`) instead, under **Settings > Server > Requests**: holding an indexer credential is a different level of trust from waving a request through.
+Setting up the plumbing - sources, download clients, automation - needs **App settings** (`manage_app_settings`) instead, under **Settings > Server > Book Radar**: holding an indexer credential is a different level of trust from waving a request through.
 
 Everything below works without a single source configured, right up to the moment a book has to be fetched. If you only want the social half, a queue of what people want that you satisfy by hand, you can stop reading after [Closing a request by hand](#closing-a-request-by-hand).
 
@@ -46,7 +42,7 @@ Press **Request** and it joins the queue. If somebody has already asked for the 
 
 Three things can decide where the book is filed, and the later one always wins:
 
-1. The instance default for that medium, from **Settings > Server > Requests > Automation**, used when the requester names nowhere.
+1. The instance default for that medium, from **Settings > Server > Book Radar > Automation**, used when the requester names nowhere.
 2. A library the requester picked on the request form.
 3. A library the approver chose, which overrides whatever the request was carrying.
 
@@ -158,7 +154,7 @@ The threshold is forgiving on purpose: subtitles, series suffixes and translated
 
 BookOrbit never stops a seed or removes a finished download on its own. For torrents, the source file is never moved or deleted, so it keeps seeding indefinitely after the book is in your library.
 
-Torrent sources can set manual seed ratio and seed-time goals under **Settings > Server > Requests > Sources**, or inherit tracker-advertised goals when enabled. Usenet releases do not seed back once completed.
+Torrent sources can set manual seed ratio and seed-time goals under **Settings > Server > Book Radar > Sources**, or inherit tracker-advertised goals when enabled. Usenet releases do not seed back once completed.
 
 BookOrbit reads client statistics back: the **Download client** section of the drawer shows state, ratio, seeding time and uploaded bytes for torrents, or transfer status for NZBs, with a **Remove from client** action and an optional **Also delete the downloaded files** checkbox. Removing a client download never touches the imported book.
 
@@ -168,7 +164,7 @@ None of the above is compulsory. A moderator can close any request against a boo
 
 ## Setting up the plumbing
 
-Everything from here is **Settings > Server > Requests**, and needs the **App settings** permission.
+Everything from here is **Settings > Server > Book Radar**, and needs the **App settings** permission.
 
 ### Sources
 
@@ -298,23 +294,23 @@ Notification text is written once per event in English, not per recipient. Every
 
 | Permission | What it allows |
 |------------|----------------|
-| **Request books** (`book_request_access`) | See the Requests page, search, ask for books, watch your own requests. |
+| **Request books** (`book_request_access`) | See the Book Radar page, search, ask for books, watch your own requests. |
 | **Manage book requests** (`manage_book_requests`) | See every request, approve and reject, pick releases, close requests by hand, delete settled requests. |
 | **Auto-approve requests** (`book_request_auto_approve`) | Your own requests are created already approved. |
 | **Download books directly** (`book_request_self_fulfill`) | Pick a release and download it yourself, with no approval step. Requires **Request books**. |
-| **App settings** (`manage_app_settings`) | Configure sources, download clients and automation under Settings > Server > Requests. |
+| **App settings** (`manage_app_settings`) | Configure sources, download clients and automation under Settings > Server > Book Radar. |
 
 Every action on a request is audited: created, approved, rejected, cancelled, grabbed, imported, fulfilled, deleted, and client downloads removed.
 
 ## Troubleshooting
 
-### The Requests page is not in my sidebar
+### Book Radar is not in my sidebar
 
 Grant **Request books**; nothing about this feature is visible without it.
 
 ### Nothing happens when a request is approved
 
-Automatic downloads are off by default, which is the intended state: the request waits at **Approved** with a **Find a release** button. To turn automation on, see **Settings > Server > Requests > Automation**.
+Automatic downloads are off by default, which is the intended state: the request waits at **Approved** with a **Find a release** button. To turn automation on, see **Settings > Server > Book Radar > Automation**.
 
 ### The release picker finds nothing
 
@@ -334,7 +330,7 @@ Every client needs at least one path mapping, because that declares the director
 
 ### A Usenet release cannot be downloaded
 
-Make sure an NZBGet client is added and enabled under **Settings > Server > Requests > Download clients**. Newznab sources require NZBGet, while Torznab sources require a torrent client (qBittorrent, Transmission, or Deluge).
+Make sure an NZBGet client is added and enabled under **Settings > Server > Book Radar > Download clients**. Newznab sources require NZBGet, while Torznab sources require a torrent client (qBittorrent, Transmission, or Deluge).
 
 ### NZBGet connects but downloads fail
 

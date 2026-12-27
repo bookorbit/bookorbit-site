@@ -27,7 +27,7 @@ Books that are not in your library are marked too. This shelf has one book from 
 
 <img src="/images/ai/ios-scan-shelf-sheet.webp" alt="On This Shelf sheet with Ghost Story in your library and Great Maps, History of the World Map by Map and A History of Magic under Not in your library, each with a Request button" class="img-sm img-bordered" />
 
-Each one has a **Request** button, which starts a request for it. See [Book Requests](/book-requests).
+Each one has a **Request** button, which starts a request for it. See [Book Radar](/book-requests).
 
 **Cover** mode reads a single book, from its cover or its spine, and says which book in your library it is, or offers to request it.
 
