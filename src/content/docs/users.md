@@ -105,6 +105,7 @@ Permissions are grouped in the account editor.
 | **Edit metadata** | Edit book and author metadata, covers, and entities, and group books as [editions](/book-editions). |
 | **Delete books** | Permanently remove books from accessible libraries. |
 | **Generate read-aloud books** | Create a read-aloud EPUB from a book's EPUB and audiobook. Also needs **Upload books**. See [Creating a Read-Aloud](/creating-a-read-aloud). |
+| **Discover books beyond the library** | See suggestions for books the library does not have, looked up on Audible and Goodreads. Accounts with content restrictions do not get them. See [Discover](/discover). |
 
 ### Devices & access
 

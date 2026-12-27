@@ -24,7 +24,7 @@ The **Details** tab is the main book viewer. It brings the cover, identity, read
 | **Editions** | Lists the book's other editions under the title, when it has some. See [Editions](/book-editions). |
 | **Provider links** | Open the saved provider record, such as Google Books, Goodreads, Amazon, Hardcover, Open Library, or iTunes. |
 | **Progress bars** | Show reading progress per file, so an EPUB, PDF, and MOBI copy can each keep its own position. |
-| **Discovery rows** | Surface books by the same author, in the same series, or similar to the current book. |
+| **Discovery rows** | Surface books by the same author, in the same series, or similar to the current book. **Beyond your library** suggests related books you do not have yet. See [Discover](/discover). |
 
 The **Read** button uses the primary file. When you want a specific file, use the split menu beside **Read**, or open the **Files** tab.
 

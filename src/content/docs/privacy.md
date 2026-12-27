@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "How the BookOrbit iOS app handles account data, library content, purchases, and optional network services."
 ---
 
-Effective September 14, 2026.
+Effective December 27, 2026.
 
 BookOrbit is a client for a self-hosted reading server. The iOS app is designed to keep your library, reading activity, and account data under the control of you and your BookOrbit server administrator. BookOrbit does not sell personal information, show advertising, or track you across apps or websites.
 
@@ -40,6 +40,7 @@ Some features contact other services only when you use or enable them:
 
 - Network text-to-speech sends the text selected for narration to the speech provider so audio can be generated. BookOrbit credentials are never sent with that text.
 - Streaming or downloading a podcast connects to the podcast publisher or hosting provider. That provider may receive ordinary network information such as your IP address and request details.
+- Discover suggests books that are not in your library. The app asks your BookOrbit server, and the server looks them up on Audible and, if its administrator turned it on, Goodreads. Those sites receive the identifier, or the title and author, of the books a lookup starts from, or the author's name when looking for new releases. They do not receive your BookOrbit account details, ratings, or reading history. The first lookup waits until you confirm a notice that names the sites. Opening a link to one of them takes you to that site under its own privacy policy.
 - Sign-in through an OpenID Connect provider opens the provider's authentication page and follows the settings of your BookOrbit server administrator.
 
 ## Diagnostics

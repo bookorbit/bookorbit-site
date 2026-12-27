@@ -64,6 +64,7 @@ export default defineConfig({
           label: 'Browsing & Reading',
           items: [
             { label: 'Dashboard', slug: 'dashboard' },
+            { label: 'Discover', slug: 'discover' },
             { label: 'Book Details & Viewer', slug: 'book-details' },
             { label: 'Table View', slug: 'table-view' },
             { label: 'Reader', slug: 'reader' },

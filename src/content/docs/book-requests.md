@@ -38,6 +38,10 @@ Two more controls sit next to the medium:
 
 Press **Request** and it joins the queue. If somebody has already asked for the same book in the same medium, the button reads **Add me too**: rather than opening a second request, BookOrbit adds you to the existing one, and you are notified along with everyone else when it arrives.
 
+### Asking from Discover
+
+[Discover](/discover) suggests books the library does not have. Someone with both the **Discover books beyond the library** and **Request books** permissions can open a suggestion and click **Request** there, without leaving the list. BookOrbit finds the matching book, asks for the library and the format, and creates the same kind of request as the **Request a book** tab. **Both** asks for the e-book and the audiobook together.
+
 ### Where the book will go
 
 Three things can decide where the book is filed, and the later one always wins:

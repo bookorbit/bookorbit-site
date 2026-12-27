@@ -126,15 +126,26 @@ The header counts the steps done. **Close Get Started** hides the card for good 
 | **Want to Read** | Books you marked as Want to Read |
 | **Up Next in Series** | The next book in each series you have been reading |
 | **Smart Scope** | Any of your [Smart Scopes](/smart-scopes), titled with the scope's name |
+| **Beyond your library** | Books you do not own yet, suggested by outside sites. See [below](#beyond-your-library) |
 | **Collection** | Any [collection](/collections) you can see, titled with the collection's name, in the order its books were added |
 
 A new account shows **Discover Something New**, **Recently Added**, **Continue Reading** and **Continue Listening**. **Want to Read** and **Up Next in Series** start switched off. **Continue Reading** and **Continue Listening** stay hidden until there are books to continue, which is three on an account that has never saved its own arrangement. A shelf with no books is never shown.
 
 Each shelf shows one, two or three rows of covers, with two at most on a phone. When a shelf holds more than fits, **See all** and **Show less** open it in place, and on wider screens arrows appear when you hover over it. The **See all** link of a Smart Scope or Collection shelf opens that scope or collection.
 
-You can have up to eight shelves. Each shelf type can be on the page once, and each Smart Scope and each collection once. A shelf follows its Smart Scope or collection when that is renamed, and leaves the page when it is deleted or no longer shared with you.
+You can have up to eight shelves, not counting **Beyond your library**. Each shelf type can be on the page once, and each Smart Scope and each collection once. A shelf follows its Smart Scope or collection when that is renamed, and leaves the page when it is deleted or no longer shared with you.
 
 <img src="/images/dashboard/shelf-discover-something-new.webp" alt="Discover Something New shelf with five book covers" class="img-lg img-bordered" />
+
+### Beyond your library
+
+Every other shelf shows books from your libraries. **Beyond your library** shows related books you do not have, from Audible and, if an administrator allows it, Goodreads.
+
+<img src="/images/discover/beyond-your-library-shelf.webp" alt="Beyond your library shelf with suggested books, marked with the icons of Audible and Goodreads" class="img-lg" />
+
+It starts from books you rated highly or finished in your dashboard libraries. The shelf contacts the sites only when you click **Show suggestions** or **More suggestions**; otherwise it shows answers BookOrbit has already saved. Click a cover for details, or **See all** to open the [Discover](/discover) page.
+
+The shelf is added at the end of your shelves by itself, and you can move or remove it like any other. It needs BookOrbit v3.14.0 or later and the **Discover books beyond the library** permission, and an administrator can turn it off for everyone.
 
 ## Customizing the dashboard
 
