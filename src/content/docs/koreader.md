@@ -60,6 +60,8 @@ Colors and highlight styles are mapped between KOReader and BookOrbit palettes. 
 
 ## Reading Log And Book Pages
 
+See [Reading Log and Timeline](/your-reading/reading-log) for everything the log can do.
+
 <img src="/images/koreader/koreader-reading-log.webp" alt="BookOrbit Reading Log showing reading sessions with KOReader and Web source badges, progress journey chart, and activity heatmap" class="img-lg img-bordered" />
 
 KOReader sessions appear in the same reading log as manual and web-reader sessions, with `KOReader` as the source. The Reading Log tab shows a **Where you read this book** breakdown bar that splits total reading time across BookOrbit, KOReader, and Kobo sources, so you can see at a glance how much of a book came from the device. Progress from KOReader also appears on book details as a KOReader progress source when the user has `koreader_sync`.

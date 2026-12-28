@@ -24,6 +24,8 @@ BookOrbit pulls metadata from nine providers and gives you precise control over 
 
 A provider shows **Setup Required** until its credentials are entered, and **Throttled** (with a retry countdown) if the provider rate-limits BookOrbit.
 
+For more languages, manga or audiobooks, add [external providers](/external-metadata-providers).
+
 ## Field Rules
 
 <img src="/images/metadata/field-rules.webp" alt="Field-Level Rules settings" class="img-lg img-bordered" />

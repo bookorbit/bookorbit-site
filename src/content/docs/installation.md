@@ -310,6 +310,8 @@ Both are configured inside the app - no environment variables needed. Log in as 
 
 ## Updating
 
+[Back up](/backup-and-restore) first. An update can change the database, and going back to an older image does not undo that.
+
 ```bash
 docker compose pull
 docker compose up -d

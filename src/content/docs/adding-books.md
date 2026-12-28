@@ -125,7 +125,7 @@ If you have filesystem access to the server - for example through SCP, rsync, a 
 When **Watch folders** is turned on for a library (set on the Schedule step during library creation, or under **Settings > Libraries > Edit**), BookOrbit uses native filesystem events to detect changes. When a new file appears, BookOrbit waits for the write to finish before importing it - so books appear in your library shortly after the copy completes, without any manual intervention. Moves and renames within watched folders are also detected automatically; the existing book record updates its path instead of creating a duplicate.
 
 :::caution
-**Network-mounted storage (NFS, SMB, CIFS, S3FS, and similar) may not emit reliable filesystem events.** If your library is on a network mount, leave **Watch folders** off and use an auto-scan schedule instead.
+**Network-mounted storage (NFS, SMB, CIFS, S3FS, and similar) may not emit reliable filesystem events.** If your library is on a network mount, leave **Watch folders** off and use an auto-scan schedule instead. Writable network storage is unsupported; see [Network Storage](/network-storage) for the read-only setup.
 :::
 
 ### Without folder watching (manual or scheduled scan)

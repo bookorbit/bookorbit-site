@@ -55,6 +55,7 @@ export default defineConfig({
           label: 'Building Your Library',
           items: [
             { label: 'Library File Structure', slug: 'library-file-structure' },
+            { label: 'Network Storage', slug: 'network-storage' },
             { label: 'Library Dock', slug: 'book-dock' },
             { label: 'Book Radar', slug: 'book-requests' },
             { label: 'Migration', slug: 'migration' },
@@ -77,6 +78,14 @@ export default defineConfig({
             //   badge: { text: 'Not released', variant: 'caution' },
             // },
             { label: 'Display', slug: 'appearance' },
+          ],
+        },
+        {
+          label: 'Your Reading',
+          items: [
+            { label: 'Statistics', slug: 'your-reading/statistics' },
+            { label: 'Reading Log & Timeline', slug: 'your-reading/reading-log' },
+            { label: 'Achievements & Year in Review', slug: 'your-reading/achievements-and-year-in-review' },
           ],
         },
         {
@@ -118,6 +127,15 @@ export default defineConfig({
             { label: 'Smart Scopes', slug: 'smart-scopes' },
             { label: 'Editions', slug: 'book-editions' },
             { label: 'Metadata', slug: 'metadata' },
+            { label: 'External Providers', slug: 'external-metadata-providers' },
+          ],
+        },
+        {
+          label: 'Library Tools',
+          items: [
+            { label: 'Duplicate Books', slug: 'tools/duplicate-books' },
+            { label: 'Renaming & Missing Files', slug: 'tools/renaming-and-missing-files' },
+            { label: 'Names & Chapters', slug: 'tools/names-and-chapters' },
           ],
         },
         {
@@ -136,6 +154,8 @@ export default defineConfig({
           label: 'Admin & Security',
           items: [
             { label: 'Users & Permissions', slug: 'users' },
+            { label: 'API Keys', slug: 'api-keys' },
+            { label: 'Backup & Restore', slug: 'backup-and-restore' },
             { label: 'Account Activity', slug: 'account-activity' },
             { label: 'OIDC / SSO', slug: 'oidc' },
             { label: 'Authentication Proxies', slug: 'auth-proxies' },

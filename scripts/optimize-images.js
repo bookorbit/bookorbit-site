@@ -22,6 +22,20 @@ const SECTION_QUALITY = {
 // 320 is the lightbox's thumbnail rail rather than a srcset step - the strip
 // shows every slide at once, and the 800 would be eight times the pixels it
 // can use.
+// Docs screenshots whose text needs more than MAX_WIDTH to stay readable when
+// zoomed, keyed by path relative to ORIGINALS_DIR.
+const WIDTH_OVERRIDES = {
+  'api-keys/api-keys-page.png': 1600,
+  'tools/duplicate-books-page.png': 1600,
+  'tools/bulk-rename-page.png': 1600,
+  'tools/name-cleanup-same-name.png': 1600,
+  'your-reading/statistics-library.png': 1600,
+  'your-reading/reading-timeline.png': 1600,
+  'your-reading/achievements.png': 1600,
+  'network-storage/libraries-page.png': 1600,
+  'external-metadata-providers/external-providers-tab.png': 1600,
+}
+
 const HERO_WIDTHS = [320, 800, 2000]
 // App screenshots in the hero gallery, as opposed to the designed device slides
 const HERO_APP_SHOTS = [
@@ -109,7 +123,7 @@ async function run() {
 
     if (await shouldProcess(srcPath, destPath)) {
       await mkdir(destDir, { recursive: true })
-      await processFile(srcPath, destPath, MAX_WIDTH, quality, tone)
+      await processFile(srcPath, destPath, WIDTH_OVERRIDES[key] ?? MAX_WIDTH, quality, tone)
       processed++
     }
 

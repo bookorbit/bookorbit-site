@@ -104,6 +104,7 @@ Permissions are grouped in the account editor.
 | **Upload books** | Upload files straight into a library. Without it, Library Dock uploads wait for a dock manager to file them. |
 | **Edit metadata** | Edit book and author metadata, covers, and entities, and group books as [editions](/book-editions). |
 | **Delete books** | Permanently remove books from accessible libraries. |
+| **Merge books** | Combine duplicate books into one. Also needs **Edit metadata**. See [Duplicate Books](/tools/duplicate-books). |
 | **Generate read-aloud books** | Create a read-aloud EPUB from a book's EPUB and audiobook. Also needs **Upload books**. See [Creating a Read-Aloud](/creating-a-read-aloud). |
 | **Discover books beyond the library** | See suggestions for books the library does not have, looked up on Audible and Goodreads. Accounts with content restrictions do not get them. See [Discover](/discover). |
 
@@ -117,6 +118,7 @@ Permissions are grouped in the account editor.
 | **Readwise sync** | Connect and sync Readwise. |
 | **StoryGraph sync** | Connect and sync StoryGraph. |
 | **OPDS access** | Browse and download through OPDS-compatible apps. |
+| **Create API keys** | Create and manage personal [API keys](/api-keys) for scripts and other apps. |
 | **Library Dock** | Open the Library Dock, upload into it, and review and file your own uploads. |
 
 ### Email

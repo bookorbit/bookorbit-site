@@ -160,7 +160,7 @@ In a list, **Delete** acts on the editions the selected cards show. Tick **Also 
 
 ## Find Editions You Already Have
 
-Most libraries already hold editions that were never grouped. **Tools > Duplicate Books** finds them; you need permission to delete or merge books to open it. Run a scan and the results are split into three tabs.
+Most libraries already hold editions that were never grouped. **Tools > Duplicate Books** finds them; you need permission to delete or merge books to open it. Run a scan and the results are split into three tabs. [Duplicate Books](/tools/duplicate-books) covers the rest of the tool.
 
 | Tab | What it lists |
 |-----|---------------|

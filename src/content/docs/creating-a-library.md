@@ -128,6 +128,8 @@ Choose an **Auto-scan schedule** if you want a regular safety net: **Every hour*
 
 ### File updates
 
+**Read-only library** keeps BookOrbit from changing any file here; see [Network Storage](/network-storage).
+
 <img src="/images/getting-started/create-library-file-write-step.webp" alt="New library sheet, File updates section, with file renaming, metadata writing, and the per-format size limits" class="img-lg img-bordered" />
 
 This section is optional and is off by default. Leave it that way if you want BookOrbit to keep its metadata changes in the database only. Enable it when BookOrbit should write changes such as titles, authors, series, descriptions, tags, ratings, or covers back to the files themselves.

@@ -32,7 +32,7 @@ You need permission to edit metadata in the library. An administrator can give i
 
 ### One magazine appears twice
 
-The folders have different names, such as `Wired` and `Wired Magazine`. Either give both the same name and scan, or keep the files as they are and join the magazines in BookOrbit: open **Tools > Entity Manager**, choose **Magazines**, select both and merge them. New files in either folder then join the magazine that is left.
+The folders have different names, such as `Wired` and `Wired Magazine`. Either give both the same name and scan, or keep the files as they are and join the magazines in BookOrbit: open **Tools > Name Cleanup** (**Entity Manager** before v3.15.0), choose **Series**, select both and merge them. New files in either folder then join the magazine that is left.
 
 The same place renames a magazine for good, for example from `wired_us` to `Wired`.
 
