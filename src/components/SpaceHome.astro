@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import HostingPartner from './HostingPartner.astro'
 import StarField from './StarField.astro'
 import StoreButtons from './StoreButtons.astro'
 import bookorbitMark from '../assets/bookorbit-mark.png'
@@ -211,6 +212,7 @@ const shots = (
       <a href="/what-is-bookorbit" class="sh-nav-link">Docs</a>
       <a href="/installation" class="sh-nav-link sh-nav-install">Installation</a>
       <a href="/mobile-apps" class="sh-nav-link sh-nav-apps">Apps</a>
+      <HostingPartner placement="header" />
       <a
         href={REPO_URL}
         target="_blank"
@@ -501,6 +503,7 @@ const shots = (
 
   <footer class="sh-footer">
     <span class="sh-footer-copy">&copy; {new Date().getFullYear()} BookOrbit</span>
+    <HostingPartner placement="footer" />
   </footer>
 </div>
 
@@ -1970,6 +1973,12 @@ const shots = (
     .sh-tilt-wrap {
       max-width: none;
     }
+    /* The page scrolls here, so the controls take their own room instead of
+     hanging over the footer */
+    .sh-shot-controls {
+      position: static;
+      width: 100%;
+    }
     /* Seventeen dots have to survive a 375px screen: narrower, taller for the
      touch target, and allowed to wrap rather than overflow the page. */
     .sh-shot-row {
@@ -1992,6 +2001,15 @@ const shots = (
     .sh-footer {
       height: auto;
       padding: 18px 24px 22px;
+    }
+  }
+
+  /* Matches the width where the hosting partner leaves the header */
+  @media (max-width: 799px) {
+    .sh-footer {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 10px;
     }
   }
 
@@ -2021,6 +2039,10 @@ const shots = (
     .sh-feats {
       grid-template-columns: 1fr;
       gap: 15px;
+    }
+    /* Keeps the dots on one row on a 390px phone */
+    .sh-shot-tab {
+      width: 17px;
     }
     .sh-brand span {
       font-size: 1rem;
