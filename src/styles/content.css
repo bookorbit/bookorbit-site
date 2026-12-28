@@ -14,20 +14,20 @@
 .img-xl { max-width: min(900px, 100%); }
 
 .img-bordered {
-  border: 1px solid var(--docs-border);
+  border: 1px solid transparent;
   border-radius: var(--docs-radius-lg);
-  background-color: var(--docs-surface);
+  background:
+    linear-gradient(var(--sl-color-bg), var(--sl-color-bg)) padding-box,
+    var(--docs-frame-soft) border-box;
   box-shadow: var(--docs-shadow-sm);
   cursor: zoom-in;
   transition:
     transform var(--docs-motion-duration) var(--docs-motion-easing),
-    border-color var(--docs-motion-duration) var(--docs-motion-easing),
     box-shadow var(--docs-motion-duration) var(--docs-motion-easing);
 }
 
 .img-bordered:hover {
-  border-color: color-mix(in srgb, var(--docs-color-cyan) 30%, var(--docs-border));
-  box-shadow: var(--docs-shadow-md);
+  box-shadow: 0 12px 36px var(--docs-glow-1);
   transform: translateY(-1px);
 }
 
@@ -57,13 +57,32 @@ img.starlight-image-zoom-image:hover {
   text-align: center;
 }
 
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--docs-link);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  padding-bottom: 10px;
+  background: linear-gradient(90deg, var(--docs-grad-1), var(--docs-grad-2)) left bottom / 44px 2px
+    no-repeat;
+}
+
 .sl-markdown-content code:not(:where(.not-content *)) {
-  border: 1px solid color-mix(in srgb, var(--sl-color-accent) 8%, var(--docs-border));
+  border: 1px solid color-mix(in srgb, var(--sl-color-gray-1) 11%, var(--sl-color-bg));
   border-radius: var(--docs-radius-sm);
 }
 
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--sl-color-white);
+}
+
 .sl-markdown-content .expressive-code {
-  --ec-brdCol: var(--docs-border);
+  position: relative;
+  --ec-brdCol: var(--docs-line-soft);
   --ec-brdRad: var(--docs-radius-md);
   --ec-focusBrd: var(--sl-color-accent);
   --ec-frm-edTabBarBg: var(--docs-surface);
@@ -75,25 +94,76 @@ img.starlight-image-zoom-image:hover {
   --ec-frm-trmTtbDotsFg: var(--docs-border-strong);
 }
 
-.starlight-aside {
-  border: 1px solid color-mix(
-    in srgb,
-    var(--sl-color-asides-border) 24%,
-    var(--docs-border)
-  );
-  border-inline-start: 3px solid var(--sl-color-asides-border);
+.sl-markdown-content .expressive-code pre {
+  background: var(--docs-code-fill) !important;
+}
+
+/* A gradient edge along the top that fades out down both sides. */
+.sl-markdown-content .expressive-code::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: 1px;
   border-radius: var(--docs-radius-md);
-  background-color: color-mix(
-    in srgb,
-    var(--sl-color-asides-border) 8%,
-    var(--docs-surface)
+  background: linear-gradient(
+    90deg,
+    var(--docs-grad-1),
+    var(--docs-grad-2) 50%,
+    var(--docs-grad-3)
   );
-  box-shadow: var(--docs-shadow-sm);
+  mask-image: linear-gradient(#000 1px, transparent 18px), linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0);
+  mask-clip: border-box, content-box, border-box;
+  mask-origin: border-box, content-box, border-box;
+  mask-composite: intersect, exclude, add;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.sl-markdown-content .expressive-code .frame.is-terminal .header {
+  min-height: 2.5rem;
+}
+
+.sl-markdown-content .expressive-code .frame.is-terminal .header::before {
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--docs-grad-1) 33%,
+    var(--docs-grad-2) 33% 66%,
+    var(--docs-grad-3) 66%
+  );
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .expressive-code .ec-line span[style*='--0:#919F9F' i] {
+  color: #b4c0c4;
+}
+
+.starlight-aside {
+  border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 16%, var(--sl-color-bg));
+  border-inline-start: 2px solid var(--sl-color-asides-border);
+  border-radius: var(--docs-radius-md);
+  background: color-mix(in srgb, var(--sl-color-asides-border) 7%, var(--sl-color-bg));
 }
 
 .starlight-aside__title {
-  font-size: var(--sl-text-base);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
   letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+:root[data-theme='light'] .starlight-aside__title {
+  color: color-mix(in srgb, var(--sl-color-asides-text-accent) 78%, #000);
+}
+
+.starlight-aside__title .starlight-aside__icon {
+  display: inline-block;
+  margin-inline-end: 8px;
+  vertical-align: -3px;
 }
 
 .sl-link-card,
@@ -133,103 +203,116 @@ img.starlight-image-zoom-image:hover {
   color: var(--sl-color-text-accent);
 }
 
-.sl-markdown-content table:not(:where(.not-content *)) {
-  --docs-table-grid-border: #263552;
-  --docs-table-fill: #101d38;
-  --docs-table-surface: #0b1024;
-  --docs-table-top-border: #326c78;
+/* Tables: src/plugins/rehype-tables.mjs wraps each one in .docs-table, which draws the frame. */
+.docs-table {
+  --docs-table-grid-border: var(--docs-line-neutral);
+  --docs-table-fill: color-mix(in srgb, var(--sl-color-gray-1) 6%, var(--sl-color-bg));
+  --docs-table-surface: color-mix(in srgb, var(--sl-color-white) 2%, var(--sl-color-bg));
 
-  --docs-table-grid-border: color-mix(
-    in srgb,
-    var(--sl-color-accent) 12%,
-    var(--sl-color-hairline-light)
-  );
-  --docs-table-fill: color-mix(
-    in srgb,
-    var(--sl-color-accent-low) 48%,
-    var(--sl-color-bg)
-  );
-  --docs-table-surface: color-mix(
-    in srgb,
-    var(--sl-color-white) 2%,
-    var(--sl-color-bg)
-  );
-  --docs-table-top-border: color-mix(
-    in srgb,
-    var(--sl-color-green) 28%,
-    var(--docs-table-grid-border)
-  );
-
-  display: block;
-  width: fit-content;
-  max-width: 100%;
+  container-type: inline-size;
   overflow-x: auto;
-  border: 1px solid var(--docs-table-grid-border);
-  border-block-start: 2px solid var(--docs-table-top-border);
+  border: 1px solid transparent;
   border-radius: var(--docs-radius-md);
+  background:
+    linear-gradient(var(--docs-table-surface), var(--docs-table-surface)) padding-box,
+    var(--docs-frame-soft) border-box;
+  box-shadow: var(--docs-shadow-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--docs-border-strong) transparent;
+}
+
+:root[data-theme='light'] .docs-table {
+  --docs-table-surface: color-mix(in srgb, var(--sl-color-black) 94%, var(--sl-color-accent-low));
+}
+
+.docs-table table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  border: 0;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--docs-table-surface);
-  box-shadow: var(--docs-shadow-sm);
 }
 
-:root[data-theme='light'] .sl-markdown-content table:not(:where(.not-content *)) {
-  --docs-table-grid-border: #d5deed;
-  --docs-table-fill: #eff5ff;
-  --docs-table-surface: #ffffff;
-  --docs-table-top-border: #87bbae;
-
-  --docs-table-grid-border: color-mix(
-    in srgb,
-    var(--sl-color-accent) 10%,
-    var(--sl-color-hairline)
-  );
-  --docs-table-fill: color-mix(
-    in srgb,
-    var(--sl-color-accent-low) 52%,
-    var(--sl-color-bg)
-  );
-  --docs-table-surface: color-mix(
-    in srgb,
-    var(--sl-color-black) 94%,
-    var(--sl-color-accent-low)
-  );
-  --docs-table-top-border: color-mix(
-    in srgb,
-    var(--sl-color-green) 24%,
-    var(--docs-table-grid-border)
-  );
-
-}
-
-.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+.docs-table :is(th, td):not(:where(.not-content *)) {
   padding: 0.625rem 1rem;
   border-color: var(--docs-table-grid-border);
   border-inline-end: 1px solid var(--docs-table-grid-border);
+  font-size: 0.9rem;
   vertical-align: middle;
 }
 
-.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+.docs-table :is(th:last-child, td:last-child):not(:where(.not-content *)) {
   border-inline-end: 0;
 }
 
-.sl-markdown-content th:not(:where(.not-content *)) {
+.docs-table th:not(:where(.not-content *)) {
   background: var(--docs-table-fill);
   color: var(--sl-color-gray-1);
-  font-size: var(--sl-text-sm);
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.35;
   white-space: nowrap;
 }
 
-.sl-markdown-content td:not(:where(.not-content *)) {
+.docs-table td:not(:where(.not-content *)) {
   color: var(--sl-color-text);
-  font-size: var(--sl-text-sm);
   line-height: 1.5;
 }
 
-.sl-markdown-content tbody tr:last-child > td:not(:where(.not-content *)) {
+.docs-table td code:not(:where(.not-content *)) {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  overflow-wrap: normal;
+}
+
+/* Code that may wrap stays in one box. Safari does not pad the wrapped lines of an inline one. */
+.docs-table td code:has(wbr):not(:where(.not-content *)) {
+  display: inline-block;
+}
+
+.docs-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--sl-color-gray-1) 2.5%, transparent);
+}
+
+.docs-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--docs-grad-2) 15%, transparent);
+  color: var(--sl-color-white);
+}
+
+.docs-table tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--docs-grad-2);
+}
+
+/* Keep the last column, usually the explanation, wide enough to read. */
+.docs-table tr > :last-child:nth-child(3) {
+  min-width: 8.5rem;
+}
+
+.docs-table tr > :last-child:nth-child(n + 4) {
+  min-width: 12rem;
+}
+
+@container (max-width: 30rem) {
+  .docs-table :is(th, td):not(:where(.not-content *)) {
+    padding-inline: 0.7rem;
+  }
+
+  .docs-table tr > :last-child:nth-child(3) {
+    min-width: 7rem;
+  }
+}
+
+@container (min-width: 44rem) {
+  .docs-table td:first-child wbr {
+    display: none;
+  }
+
+  .docs-table tr > :last-child:nth-child(n + 4) {
+    min-width: 13rem;
+  }
+}
+
+.docs-table tbody tr:last-child > td:not(:where(.not-content *)) {
   border-bottom: 0;
 }
 
@@ -289,7 +372,7 @@ img.starlight-image-zoom-image:hover {
   .starlight-aside,
   .sl-link-card,
   .sl-markdown-content .card,
-  .sl-markdown-content table:not(:where(.not-content *)),
+  .docs-table,
   .sl-markdown-content .mermaid {
     box-shadow: none;
   }

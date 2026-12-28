@@ -3,14 +3,19 @@ import { unified } from '@astrojs/markdown-remark'
 import starlight from '@astrojs/starlight'
 import starlightImageZoom from 'starlight-image-zoom'
 import starlightLinksValidator from 'starlight-links-validator'
+import { rehypeTables } from './src/plugins/rehype-tables.mjs'
 import { remarkMermaid } from './src/plugins/remark-mermaid.mjs'
 
 export default defineConfig({
   site: 'https://bookorbit.app',
   markdown: {
-    processor: unified({ remarkPlugins: [remarkMermaid] }),
+    processor: unified({ remarkPlugins: [remarkMermaid], rehypePlugins: [rehypeTables] }),
   },
   vite: {
+    build: {
+      // Astro targets esnext, which strips the -webkit- prefixes Safari still needs.
+      cssTarget: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
+    },
     optimizeDeps: {
       include: ['mermaid'],
     },
@@ -26,7 +31,12 @@ export default defineConfig({
       lastUpdated: true,
       plugins: [starlightLinksValidator(), starlightImageZoom()],
       components: {
+        Footer: './src/components/docs/Footer.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
+        PageTitle: './src/components/docs/PageTitle.astro',
+        Sidebar: './src/components/docs/Sidebar.astro',
+        SocialIcons: './src/components/docs/SocialIcons.astro',
+        TwoColumnContent: './src/components/docs/TwoColumnContent.astro',
       },
       logo: {
         src: './src/assets/bookorbit-mark.png',

@@ -1,0 +1,35 @@
+---
+import Default from '@astrojs/starlight/components/TwoColumnContent.astro'
+import DocsSky from './DocsSky.astro'
+---
+
+<DocsSky />
+<Default>
+  <slot name="right-sidebar" slot="right-sidebar" />
+  <slot />
+</Default>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('.right-sidebar-panel starlight-toc nav')
+
+  if (panel) {
+    const EDGE = 40
+
+    panel.addEventListener(
+      'scroll',
+      () => panel.toggleAttribute('data-scrolled', panel.scrollTop > 2),
+      { passive: true },
+    )
+
+    new MutationObserver(() => {
+      const link = panel.querySelector('[aria-current="true"]')
+      if (!link || panel.scrollHeight <= panel.clientHeight) return
+
+      const row = link.getBoundingClientRect()
+      const box = panel.getBoundingClientRect()
+      if (row.top < box.top + EDGE || row.bottom > box.bottom - EDGE) {
+        panel.scrollTop += row.top - box.top - box.height / 2
+      }
+    }).observe(panel, { subtree: true, attributes: true, attributeFilter: ['aria-current'] })
+  }
+</script>

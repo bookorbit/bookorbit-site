@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content'
+import { relatedPages } from '../../data/related-pages'
+import { findPage, groupIcon } from '../../utils/docs-nav'
+import DocsIcon from './DocsIcon.astro'
+
+const { id, sidebar, pagination } = Astro.locals.starlightRoute
+const linkedBelow = [pagination.prev?.href, pagination.next?.href]
+
+const pages = await Promise.all(
+  (relatedPages[id] ?? []).map(async (slug) => {
+    const page = findPage(sidebar, slug)
+    const entry = await getEntry('docs', slug)
+    if (!page || !entry) throw new Error(`Related page "${slug}" on "${id}" is not a sidebar page`)
+
+    return {
+      href: page.link.href,
+      icon: groupIcon(page.group.label),
+      title: page.link.label,
+      text: entry.data.description,
+    }
+  }),
+)
+const cards = pages.filter((page) => !linkedBelow.includes(page.href))
+---
+
+{
+  cards.length > 0 && (
+    <section class="related print:hidden" aria-labelledby="docs-related-pages" data-pagefind-ignore>
+      <h2 id="docs-related-pages">Related pages</h2>
+      <div class="cards">
+        {cards.map((card) => (
+          <a href={card.href}>
+            <span class="icon">
+              <DocsIcon name={card.icon} size={21} />
+            </span>
+            <strong>{card.title}</strong>
+            <span>{card.text}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .related {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-h2);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--docs-radius-lg);
+    background: var(--docs-corner-frame);
+    color: var(--sl-color-text);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+      transform var(--docs-motion-duration) var(--docs-motion-easing),
+      box-shadow var(--docs-motion-duration) var(--docs-motion-easing);
+  }
+
+  a:hover {
+    box-shadow: 0 12px 36px var(--docs-glow-1);
+    transform: translateY(-2px);
+  }
+
+  strong {
+    color: var(--sl-color-white);
+    font-size: 1.05rem;
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    border-radius: 11px;
+    background: linear-gradient(
+      135deg,
+      var(--docs-grad-1),
+      var(--docs-grad-2) 60%,
+      var(--docs-grad-3)
+    );
+    box-shadow: 0 0 22px var(--docs-glow-soft-1);
+    color: var(--docs-on-gradient);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition-duration: 1ms;
+    }
+
+    a:hover {
+      transform: none;
+    }
+  }
+</style>
