@@ -246,6 +246,7 @@ docker compose up -d
 | `EMAIL_ENCRYPTION_KEY` | No | - | Encrypts stored SMTP credentials at rest. Recommended if you configure email |
 | `MIGRATION_ENCRYPTION_KEY` | No | - | Encrypts stored migration source credentials. Recommended if you use migrations |
 | `NOTIFICATION_ENCRYPTION_KEY` | No | Made by BookOrbit | Encrypts the addresses and tokens of [notification channels](/notifications/overview). Without it, BookOrbit makes a key file in the data folder, which belongs in [your backup](/backup-and-restore#what-to-back-up). Arrives with the next BookOrbit release |
+| `PODCAST_ENCRYPTION_KEY` | No | - | Encrypts private [podcast](/podcasts/set-up#the-encryption-key) feed addresses and the keys of transcription machines and services. Needed before anyone adds a private show, makes a show private, imports a list or adds a transcriber. Generate with `openssl rand -hex 32` |
 | `MIGRATION_IMPORT_ROOT` | No | - | Absolute server path containing Audiobookshelf backups or Calibre-Web Automated database snapshots. Use a dedicated read-only mount |
 | `LOG_LEVEL` | No | `info` | Log verbosity. Set to `debug` for detailed output |
 | `OIDC_ALLOW_LOCAL_ISSUERS` | No | `false` | Allows OIDC discovery on private addresses. Enable only on a trusted network |
@@ -262,7 +263,7 @@ JWT_SECRET=
 JWT_SECRET_FILE=/run/secrets/bookorbit_jwt_secret
 ```
 
-Supported variables: `POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `SETUP_BOOTSTRAP_TOKEN`, `EMAIL_ENCRYPTION_KEY`, `MIGRATION_ENCRYPTION_KEY`, `BOOK_REQUEST_ENCRYPTION_KEY`, `NOTIFICATION_ENCRYPTION_KEY`, and `GITHUB_RELEASES_TOKEN`.
+Supported variables: `POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `SETUP_BOOTSTRAP_TOKEN`, `EMAIL_ENCRYPTION_KEY`, `MIGRATION_ENCRYPTION_KEY`, `PODCAST_ENCRYPTION_KEY`, `BOOK_REQUEST_ENCRYPTION_KEY`, `NOTIFICATION_ENCRYPTION_KEY`, `AI_ENCRYPTION_KEY`, `MAGIC_LINK_TURNSTILE_SECRET_KEY`, `READ_ALOUD_WORKER_TOKEN`, and `GITHUB_RELEASES_TOKEN`.
 
 :::caution[Keep the blank assignment]
 Leave the direct variable in `.env` with an empty value rather than deleting the line. `docker-compose.yml` marks several keys as required, including `APP_IMAGE`, `APP_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `JWT_SECRET`, and `SETUP_BOOTSTRAP_TOKEN`. Removing one of those lines entirely fails before the container starts. An empty value is accepted.
@@ -296,7 +297,7 @@ With `POSTGRES_PASSWORD=` and `POSTGRES_PASSWORD_FILE=/run/secrets/bookorbit_pos
 
 ### Reverse proxy
 
-If you're using Nginx, Caddy, or Traefik, point it at `localhost:3000` and set `APP_URL` to your public domain with HTTPS.
+If you're using Nginx, Caddy, or Traefik, point it at `localhost:3000` and set `APP_URL` to your public domain with HTTPS. With nginx, also raise `client_max_body_size`, to at least `5m`: nginx refuses requests over 1 MB unless told otherwise, and the iPhone app sends a podcast transcript made on the device in one request of up to 4 MB.
 
 **Caddy example:**
 ```

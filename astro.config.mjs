@@ -111,6 +111,21 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Podcasts',
+          items: [
+            { label: 'Podcasts in BookOrbit', slug: 'podcasts/overview', badge: { text: 'Beta', variant: 'note' } },
+            { label: 'Setting Up Podcasts', slug: 'podcasts/set-up' },
+            { label: 'Adding & Following Shows', slug: 'podcasts/add-and-follow' },
+            { label: 'Listening in the Browser', slug: 'podcasts/web' },
+            { label: 'Listen on iPhone and iPad', slug: 'podcasts/iphone-and-ipad' },
+            { label: 'Text, Chapters, Summaries & Questions', slug: 'podcasts/app-text-and-ai' },
+            { label: 'Watch, Car, Widget & Siri', slug: 'podcasts/watch-car-widget-siri' },
+            { label: 'Podcast Storage & Feeds', slug: 'podcasts/storage-and-feeds' },
+            { label: 'Transcripts, Chapters & AI', slug: 'podcasts/transcripts-chapters-ai' },
+            { label: 'Transcripts on Your Own Machine', slug: 'podcasts/transcripts-own-machine' },
+          ],
+        },
+        {
           label: 'AI Features',
           items: [
             { label: 'What is AI in BookOrbit?', slug: 'ai/overview' },

@@ -28,6 +28,8 @@ When you are away from home, the app can only reach your server if the server is
 
 ## iPhone and iPad
 
+The app also plays your [podcasts](/podcasts/iphone-and-ipad), on [Apple Watch, CarPlay, a widget and through Siri](/podcasts/watch-car-widget-siri) too; on Apple Watch this needs BookOrbit Premium. Podcasts need an up-to-date app and a server running BookOrbit v4.0.0 or later with [podcasts turned on](/podcasts/set-up).
+
 <img src="/images/mobile-apps/iphone-app-gallery.webp" alt="Ten BookOrbit iPhone screens showing Home, the library, reader themes, Read Along, audiobook playback, a comic page, Constellations, achievements, Year in Review, and Book Radar" />
 
 ## Android

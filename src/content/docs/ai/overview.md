@@ -8,14 +8,14 @@ Put a long fantasy novel down on a Tuesday and pick it up the following Monday. 
 BookOrbit's AI features are for that moment. They do not write books or recommend them. They answer one question while you read: **who is this, and what do I know about them so far?**
 
 :::note
-The AI features are in the **BookOrbit iPhone app**. The web app is where an administrator sets the AI up and where story guides are built.
+The AI features are in the **BookOrbit app for iPhone and iPad**. The web app is where an administrator sets the AI up and where story guides are built.
 :::
 
 BookOrbit has no AI of its own and sends nothing anywhere until an administrator connects an AI provider and switches a feature on. A server that never does this works exactly as it always has.
 
 ## What readers can do
 
-In the iPhone app, while reading a text book:
+In the app, while reading a text book:
 
 - **See who is who.** **Constellations** lists every person, place and term in the book, with a short description of each. It shows only what is on the pages you have already read, so it does not spoil what is ahead.
 - **See who is connected.** The **Sky** draws the cast as a star map of who appears with whom, and who is family, friend or enemy.
@@ -24,6 +24,10 @@ In the iPhone app, while reading a text book:
 - **Scan books with the camera.** Photograph a cover or a shelf and see which books are already in your library and which you could request.
 
 [Constellations & Reading Help](/ai/ios) shows each of these with screenshots, and [Photo Scans](/ai/photo-scans) covers the camera.
+
+## For podcasts
+
+On a server with [podcasts](/podcasts/overview), a feature called **Podcast insights** lets the server's AI write an episode's summary and chapters, answer questions about it and mark its sponsor segments. These work in the app on iPhone and iPad, need no Apple Intelligence and no BookOrbit Premium. [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) has the details.
 
 ## Who sets up what
 
@@ -63,10 +67,13 @@ There are two kinds of AI behind these features, and some features use none.
 | **Ask about the story so far**, a question you type | Never | Required. | Always answered on the phone. |
 | **Photo scans** on **Cover** and **Shelf** | Your choice | Not used | By default the phone reads the photo itself, with Apple's text recognition, which is not Apple Intelligence and works on any iPhone. Choose in **Settings > Photo Scans**. |
 | **Barcode** scans, **Visual Intelligence** lookups, the **Who Is This in a Book** Siri action | Not used | Not used | No BookOrbit AI involved. Visual Intelligence is Apple's own feature and needs an iPhone that offers it. |
+| Podcast **summaries, chapters** and **questions** about an episode | Required | Not used | Free for listeners. |
+| Podcast **sponsor segments** | Used where it can | Where the server cannot | Finding them on the phone needs **BookOrbit Premium** and works in English only. |
+| Podcast **transcripts** | Not used | Not used | From the publisher, your transcription machine or service, or the phone's own speech recognition. |
 
 ### What the iPhone needs for Apple Intelligence
 
-- **A supported phone**, as above, running **iOS 26 or later**, which the BookOrbit app requires anyway.
+- **A supported phone**, as above, running **iOS 26 or later**.
 - **Apple Intelligence switched on** in the iPhone's Settings, with its model finished downloading. The app says when it is still getting ready.
 - **A language it supports.** A book in a language the model cannot read gets no on-device answer.
 - **BookOrbit Premium** for the answers it writes.
@@ -82,8 +89,9 @@ This is the part worth reading slowly, because it depends on the feature.
 | Story guides | The whole text of each book that is built. | Readers' accounts, reading positions and notes. |
 | Reminders, recaps and descriptions written by the server | A few passages from before the reader's place, and the words they asked about. | The book's title, its author and the rest of its text. |
 | Photo scans, when the reader chooses an AI option | The photo being scanned. | Everything else. Matching the books it reads against your library happens on your server. |
+| Podcast insights | An episode's transcript, its title, length and language and the show's title; for a question, also the question, the summary and the earlier questions and answers. A question about a long episode sends only parts of the transcript. | Account names and listening history. |
 
-The first time an administrator switches a feature on, BookOrbit asks them to confirm what it sends, and records who confirmed and when. The iPhone asks each reader again before passages or photos leave the phone.
+The first time an administrator switches a feature on, BookOrbit asks them to confirm what it sends, and records who confirmed and when. The iPhone asks each reader again before passages or photos leave the phone, and before the server's AI is used for a podcast episode.
 
 The provider handles that text under its own terms. Running a model on your own hardware keeps everything on your network; see [Setting Up AI](/ai/connect-a-provider#running-a-model-at-home).
 
@@ -93,7 +101,7 @@ The provider charges for what it reads and writes, and BookOrbit has no say in t
 
 - A **monthly limit** for the whole server, and optionally a share of it for each feature.
 - An **estimate before every story guide**, shown in the confirmation dialog.
-- A **monthly allowance for each reader** for server-written answers, so one reader cannot use up the budget.
+- A **monthly allowance for each reader** for server-written answers, and one for each person's podcast episodes, so one person cannot use up the budget.
 - A **usage view** with the month's requests, tokens and cost.
 
 A story guide for a full-length novel is the largest single cost. It runs from tens of cents on a small, fast model to a few dollars on a premium one, and it is paid once for everyone who reads that book. A server-written reminder costs a fraction of a cent on a small model, and an answer that has already been written is reused for free.
@@ -107,7 +115,7 @@ A story guide for a full-length novel is the largest single cost. It runs from t
 | **Story guide** | A who's who for one book, written by the server's AI from the book's text. |
 | **Constellations** | The iPhone app's list of people, places and terms in a book, up to your page. |
 | **Reading help** | The administrator's switch for server-written reminders, recaps and descriptions. |
-| **Premium** | BookOrbit's paid upgrade in the iPhone app. It is needed only for answers written on the phone. |
+| **Premium** | BookOrbit's paid upgrade in the iPhone app. Among the AI features, it is needed only for what Apple Intelligence writes or finds on the phone: reading answers and podcast sponsors. |
 
 ## Getting started
 

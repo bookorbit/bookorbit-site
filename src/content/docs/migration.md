@@ -110,7 +110,7 @@ In Docker, `127.0.0.1` points at the BookOrbit container itself. Use a hostname 
 Both modes import the same data when the source carries it. Some backups do not include the listening-session table, and validation warns when those sessions cannot be imported.
 
 :::note
-Audiobookshelf podcasts are not books and are excluded along with their progress, bookmarks, and listening sessions.
+Audiobookshelf podcasts are not books and are excluded along with their progress, bookmarks, and listening sessions. To follow the same shows in BookOrbit, [import an OPML list](/podcasts/add-and-follow#import-your-list-from-another-app) of them. Listening progress does not come across.
 :::
 
 ### Calibre-Web Automated

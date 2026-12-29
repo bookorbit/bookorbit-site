@@ -26,6 +26,23 @@ Most account and library data is exchanged directly between the app and the Book
 
 To access, correct, export, or delete data held by a BookOrbit server, contact that server's administrator. Deleting the iOS app does not delete data stored on the server.
 
+## Podcasts
+
+Podcasts run through your BookOrbit server. The app plays and downloads episodes from that server, not from publishers. Depending on how its administrator set it up, the server sends:
+
+| To | What it sends |
+|----|---------------|
+| The show's publisher | Requests for the feed, episode files, artwork, chapters and transcripts, naming BookOrbit and the server's version. Nothing about who listens. A personal feed's address, with its key, goes to its own publisher. |
+| Apple's podcast directory | The words typed into the search for new shows. For the suggestions on the Podcasts page, in the browser and in the app, shown to people who may add podcasts, the categories of the shows the person looking follows and a country taken from those shows' language. Nothing about who asks. |
+| A paid transcription service, if one was added | The audio of the episodes it transcribes. |
+| An AI provider, if one is connected | An episode's transcript, its title, length and language, the show's title, and, when you ask about it, your question, the episode's summary and the earlier questions and answers of that conversation. |
+
+The audio and text of a private show go to a paid transcription service or an AI provider only while its owner agrees to the server's AI.
+
+Everyone with podcast access on a server sees its shared shows, and the transcripts, summaries and chapters made for their episodes. Those carry no name of who asked for them. A transcript your device makes is usually shared this way too. Other people are not shown which shows you follow or where you stopped. A private show is listed for its owner only.
+
+People who manage podcasts see, in **Jobs**, the downloads and transcripts others have asked for, running and finished, with who asked. Pressing play on an episode the server does not have yet asks for a download, so this list can show what a person played or downloaded. It never shows which episode of another person's private show. People with the **App settings** permission also see, in **Jobs**, the summaries, chapters and sponsor searches others asked the server for, with who asked. An episode they cannot open is not named. As with all data on a self-hosted server, its administrator controls the database and backups.
+
 ## Purchases
 
 Apple processes App Store payments. BookOrbit does not receive your payment-card details.
@@ -39,7 +56,7 @@ See [Apple's privacy policy](https://www.apple.com/legal/privacy/) and [RevenueC
 Some features contact other services only when you use or enable them:
 
 - Network text-to-speech sends the text selected for narration to the speech provider so audio can be generated. BookOrbit credentials are never sent with that text.
-- Streaming or downloading a podcast connects to the podcast publisher or hosting provider. That provider may receive ordinary network information such as your IP address and request details.
+- Searching for a new podcast, previewing a feed, or opening the Podcasts page while it suggests shows loads the pictures straight from Apple's or the publisher's servers. They receive ordinary network information such as your IP address and request details.
 - Discover suggests books that are not in your library. The app asks your BookOrbit server, and the server looks them up on Audible and, if its administrator turned it on, Goodreads. Those sites receive the identifier, or the title and author, of the books a lookup starts from, or the author's name when looking for new releases. They do not receive your BookOrbit account details, ratings, or reading history. The first lookup waits until you confirm a notice that names the sites. Opening a link to one of them takes you to that site under its own privacy policy.
 - Sign-in through an OpenID Connect provider opens the provider's authentication page and follows the settings of your BookOrbit server administrator.
 

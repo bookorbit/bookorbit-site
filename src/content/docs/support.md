@@ -3,7 +3,7 @@ title: "BookOrbit iOS Support"
 description: "Get help with the BookOrbit iPhone and Apple Watch apps, server connections, and Premium purchases."
 ---
 
-BookOrbit for iPhone and Apple Watch connects to a BookOrbit server and keeps supported books, audiobooks, podcasts, and reading state available offline.
+BookOrbit for iPhone, iPad and Apple Watch connects to a BookOrbit server and keeps supported books, audiobooks, podcasts, and reading state available offline.
 
 ## Get help
 

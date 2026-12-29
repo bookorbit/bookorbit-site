@@ -45,6 +45,8 @@ Start with the smallest useful access. Select the libraries the account can see,
 
 Restrictions give you a second, finer boundary after library access. Add tags or genres to an include list when an account should see *only* matching books; use an exclude list to hide matching books from an otherwise visible library. This is especially useful when a shared device uses the same library as everyone else but should not surface every title in it. Superusers are not filtered, so the Restrictions tab shows an explanatory notice for them.
 
+With [podcasts](/podcasts/overview) on, someone with **Manage podcasts** also finds **Hide explicit podcasts** here when editing an existing account that is not a superuser. Shows and episodes marked explicit are left out of search, lists and pages for that account, and the app removes the ones already downloaded.
+
 :::tip
 Use a shared account with a dedicated library or collection of age-appropriate books when giving a child or guest access. Restrictions are an additional guardrail, not a substitute for carefully assigning libraries and permissions.
 :::
@@ -107,6 +109,16 @@ Permissions are grouped in the account editor.
 | **Merge books** | Combine duplicate books into one. Also needs **Edit metadata**. See [Duplicate Books](/tools/duplicate-books). |
 | **Generate read-aloud books** | Create a read-aloud EPUB from a book's EPUB and audiobook. Also needs **Upload books**. See [Creating a Read-Aloud](/creating-a-read-aloud). |
 | **Discover books beyond the library** | See suggestions for books the library does not have, looked up on Audible and Goodreads. Accounts with content restrictions do not get them. See [Discover](/discover). |
+
+### Podcasts
+
+| Permission | What it allows |
+|------------|----------------|
+| **Podcasts** | See Podcasts, follow shows that are on the server and play them. |
+| **Add podcasts** | Search for new shows, add a feed by its address and import a list. |
+| **Manage podcasts** | Change the podcast settings, and watch storage, feeds and transcription. Together with **Podcasts**, delete any shared show. |
+
+Superusers have all three; nobody else has any until you give them. [Setting Up Podcasts](/podcasts/set-up#give-people-access) says more.
 
 ### Devices & access
 

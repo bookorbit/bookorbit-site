@@ -146,7 +146,7 @@ The Audiobook tab sets the playback controls used by audio formats. These are sh
 | **Skip back duration** | Sets the rewind button to `5s`, `10s`, `15s`, or `30s`. |
 | **Skip forward duration** | Sets the forward skip button to `10s`, `15s`, `30s`, or `60s`. |
 
-Use shorter skip-back durations when you mainly replay missed words. Use longer skip-forward durations for podcasts, lectures, or audiobooks with long intros and outros.
+Use shorter skip-back durations when you mainly replay missed words. Use longer skip-forward durations for lectures or audiobooks with long intros and outros.
 
 ## General
 
