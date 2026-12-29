@@ -60,8 +60,8 @@ Passwords are not returned to the browser after saving. When editing a provider,
 | Badge | Meaning |
 |-------|---------|
 | **Default** | Marks the provider you intend to use by default. To make send flows use it automatically, select it in **Preferences > Default provider**. |
-| **Shared** | Available to other users. Only superusers can share providers. |
-| **System** | Used for system mail such as password reset emails. Only superusers can set or clear it. |
+| **Shared** | Available to other users, and to [notification channels](/notifications/services#email). Only superusers can share providers. |
+| **System** | Used for system mail such as password reset emails, and available to [notification channels](/notifications/services#email). Only superusers can set or clear it. |
 
 ### Testing
 

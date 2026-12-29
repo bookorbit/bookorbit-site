@@ -161,6 +161,14 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Notifications',
+          items: [
+            { label: 'Notification Channels', slug: 'notifications/overview' },
+            { label: 'Setting Up Each Service', slug: 'notifications/services' },
+            { label: 'Alerts on This Device', slug: 'notifications/this-device' },
+          ],
+        },
+        {
           label: 'Admin & Security',
           items: [
             { label: 'Users & Permissions', slug: 'users' },

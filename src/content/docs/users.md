@@ -136,7 +136,7 @@ Permissions are grouped in the account editor.
 | **Manage Library Dock** | See every Library Dock file, change dock settings, and turn library docks on and off. |
 | **Metadata config** | Configure metadata providers, field rules, and enrichment. |
 | **Manage icons** | Manage the custom icons available in the app. |
-| **App settings** | Change instance-wide application settings. |
+| **App settings** | Change instance-wide application settings, including the [notification channels](/notifications/overview) of the server. |
 | **Manage users** | Create, edit, and delete accounts; assign library access and permissions. Shared-account creation and magic-link management require superuser access. |
 | **View user activity** | Open Account Activity and view authentication data and voluntarily shared reading insights. |
 | **View audit log** | Read the audit log of user and system actions. |
@@ -145,7 +145,7 @@ Permissions are grouped in the account editor.
 
 | Permission | What it allows |
 |------------|----------------|
-| **Notifications** | View and manage in-app notifications. |
+| **Notifications** | View and manage in-app notifications, and add [channels](/notifications/overview) of your own. |
 | **Demo restricted** | Marks an account as demo-restricted, which blocks selected settings and operations. |
 
 ## Superuser vs. regular user

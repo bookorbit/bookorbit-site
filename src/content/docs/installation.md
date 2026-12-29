@@ -224,7 +224,7 @@ docker compose up -d
 | Variable | Required | Template/default | Description |
 |----------|----------|------------------|-------------|
 | `APP_IMAGE` | Yes | `ghcr.io/bookorbit/bookorbit:latest` | Docker image to run |
-| `APP_URL` | Yes | - | Full URL where BookOrbit is accessible |
+| `APP_URL` | Yes | - | Full URL where BookOrbit is accessible. Links in [notification channels](/notifications/overview) start with it |
 | `POSTGRES_USER` | Yes | `bookorbit` | Database username |
 | `POSTGRES_PASSWORD` | Yes | - | Database password |
 | `POSTGRES_DB` | Yes | `bookorbit` | Database name |
@@ -245,6 +245,7 @@ docker compose up -d
 | `CLIENT_URL` | No | Same as `APP_URL` | Frontend URL when the client is served from a different domain |
 | `EMAIL_ENCRYPTION_KEY` | No | - | Encrypts stored SMTP credentials at rest. Recommended if you configure email |
 | `MIGRATION_ENCRYPTION_KEY` | No | - | Encrypts stored migration source credentials. Recommended if you use migrations |
+| `NOTIFICATION_ENCRYPTION_KEY` | No | Made by BookOrbit | Encrypts the addresses and tokens of [notification channels](/notifications/overview). Without it, BookOrbit makes a key file in the data folder, which belongs in [your backup](/backup-and-restore#what-to-back-up). Arrives with the next BookOrbit release |
 | `MIGRATION_IMPORT_ROOT` | No | - | Absolute server path containing Audiobookshelf backups or Calibre-Web Automated database snapshots. Use a dedicated read-only mount |
 | `LOG_LEVEL` | No | `info` | Log verbosity. Set to `debug` for detailed output |
 | `OIDC_ALLOW_LOCAL_ISSUERS` | No | `false` | Allows OIDC discovery on private addresses. Enable only on a trusted network |
@@ -261,7 +262,7 @@ JWT_SECRET=
 JWT_SECRET_FILE=/run/secrets/bookorbit_jwt_secret
 ```
 
-Supported variables: `POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `SETUP_BOOTSTRAP_TOKEN`, `EMAIL_ENCRYPTION_KEY`, `MIGRATION_ENCRYPTION_KEY`, `BOOK_REQUEST_ENCRYPTION_KEY`, and `GITHUB_RELEASES_TOKEN`.
+Supported variables: `POSTGRES_PASSWORD`, `DATABASE_URL`, `JWT_SECRET`, `SETUP_BOOTSTRAP_TOKEN`, `EMAIL_ENCRYPTION_KEY`, `MIGRATION_ENCRYPTION_KEY`, `BOOK_REQUEST_ENCRYPTION_KEY`, `NOTIFICATION_ENCRYPTION_KEY`, and `GITHUB_RELEASES_TOKEN`.
 
 :::caution[Keep the blank assignment]
 Leave the direct variable in `.env` with an empty value rather than deleting the line. `docker-compose.yml` marks several keys as required, including `APP_IMAGE`, `APP_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `JWT_SECRET`, and `SETUP_BOOTSTRAP_TOKEN`. Removing one of those lines entirely fails before the container starts. An empty value is accepted.

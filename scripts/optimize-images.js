@@ -33,6 +33,8 @@ const WIDTH_OVERRIDES = {
   'your-reading/reading-timeline.png': 1600,
   'your-reading/achievements.png': 1600,
   'network-storage/libraries-page.png': 1600,
+  'notifications/shared-channels.png': 1600,
+  'notifications/delivery-log.png': 1600,
   'external-metadata-providers/external-providers-tab.png': 1600,
 }
 

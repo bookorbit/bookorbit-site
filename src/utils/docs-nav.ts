@@ -15,6 +15,7 @@ const GROUP_ICONS: Record<string, string> = {
   Organizing: 'folder',
   'Library Tools': 'wrench',
   'Sync & Integrations': 'sync',
+  Notifications: 'bell',
   'Admin & Security': 'shield',
   'Support & Legal': 'help',
 }

@@ -325,7 +325,7 @@ Filing checks access to the library and the format, never overwrites an existing
 
 When auto-file works through a batch, each dock sends one summary once it has been quiet for five minutes, or after an hour of steady arrivals, for example **Library Dock: Novels**, "482 books filed, 18 need review." A single filed book gets a notification of its own.
 
-The uploader hears about their own uploads. Dock managers hear about files dropped into a dock folder. Choose what you receive under the **Library Dock** category in your notification preferences.
+The uploader hears about their own uploads. Dock managers hear about files dropped into a dock folder. Choose what you receive under **Library Dock** in **Settings > Notifications**. A [notification channel](/notifications/overview) has a choice of its own.
 
 ---
 

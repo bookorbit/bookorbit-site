@@ -281,7 +281,7 @@ Both need **Request books** to be useful, and BookOrbit enforces that dependency
 
 ## Notifications
 
-Requests use the normal notification system, under a **Book requests** category each user can turn on or off.
+Requests show up under the bell, in a **Book requests** category each user can turn on or off. To hear about them on a phone or in a chat, add a [notification channel](/notifications/overview), which arrives with the next BookOrbit release.
 
 | Event | Who hears about it |
 |-------|--------------------|
@@ -291,7 +291,7 @@ Requests use the normal notification system, under a **Book requests** category 
 | A request needs review, needs a release picked, or failed | Moderators, or the requester and everyone who joined it for a self-served request |
 
 :::note
-Notification text is written once per event in English, not per recipient. Every other user-facing string in BookOrbit is translated.
+Under the bell, notification text is written once per event in English, not per recipient. Messages in [notification channels](/notifications/overview#what-a-message-says) are translated, like every other user-facing string in BookOrbit.
 :::
 
 ## Permissions reference

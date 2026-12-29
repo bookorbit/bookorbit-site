@@ -12,7 +12,7 @@ The commands on this page are for the [Docker Compose install](/installation). R
 | What | Where | What is in it |
 |------|-------|---------------|
 | Database | `data/postgres`, saved with `pg_dump` | Accounts, book details, progress, highlights, collections, settings |
-| App data folder | `data/app` | Covers, author photos, avatars, fonts, icons, plugins, files waiting in Library Dock |
+| App data folder | `data/app` | Covers, author photos, avatars, fonts, icons, plugins, files waiting in Library Dock, keys of [notification channels](/notifications/overview) |
 | Configuration | `.env` and `docker-compose.yml` | Passwords, secrets and encryption keys |
 | Book files | `BOOKS_HOST_PATH` | Your books |
 
@@ -24,6 +24,8 @@ Some things are rebuilt and can be left out: the converted-book caches in `data/
 
 :::caution[Keep your encryption keys]
 `EMAIL_ENCRYPTION_KEY`, `BOOK_REQUEST_ENCRYPTION_KEY`, `AI_ENCRYPTION_KEY` and `MIGRATION_ENCRYPTION_KEY` protect saved passwords and API keys. Restore the database without the original keys and those have to be entered again. Accounts and reading data still come back.
+
+From the next BookOrbit release, the folder `data/app/secrets` holds the keys of [notification channels](/notifications/overview). Only the user BookOrbit runs as can read it. If `tar` reports **Permission denied** there, run it with `sudo`, or the backup is missing those keys.
 :::
 
 ## Back up
@@ -132,5 +134,6 @@ Installs created before v2.2.0 may still run PostgreSQL 16. See [Moving from Pos
 | `pg_restore` reports that something already exists | The database was not emptied. Run the `dropdb` line, then restore again. |
 | `tar` or `mv` reports **Permission denied** | Run that command with `sudo`. |
 | Email, download sources or AI providers fail after a restore | `.env` does not hold the original encryption keys. Put them back, or enter the passwords and keys again. |
+| Notification channels are paused after a restore | `data/app/secrets` is missing or holds other keys. Put the folder back from the backup before you save a channel, or enter the addresses and tokens again. |
 | Books are marked missing | Check `BOOKS_HOST_PATH` and the folders inside it, then scan the library. |
 | Edited details or chosen covers went back to what the files hold | The copied books lost their modification times. Copy them again with `cp -a`, then [restore](#restore) again. |
