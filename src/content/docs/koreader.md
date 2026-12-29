@@ -62,9 +62,9 @@ Colors and highlight styles are mapped between KOReader and BookOrbit palettes. 
 
 See [Reading Log and Timeline](/your-reading/reading-log) for everything the log can do.
 
-<img src="/images/koreader/koreader-reading-log.webp" alt="BookOrbit Reading Log showing reading sessions with KOReader and Web source badges, progress journey chart, and activity heatmap" class="img-lg img-bordered" />
+<img src="/images/your-reading/reading-log-tab.webp" alt="Reading Log tab of a book, with a Where you read it split that includes KOReader, the list of sessions, attempts, records and a progress chart" class="img-xl img-bordered" />
 
-KOReader sessions appear in the same reading log as manual and web-reader sessions, with `KOReader` as the source. The Reading Log tab shows a **Where you read this book** breakdown bar that splits total reading time across BookOrbit, KOReader, and Kobo sources, so you can see at a glance how much of a book came from the device. Progress from KOReader also appears on book details as a KOReader progress source when the user has `koreader_sync`.
+KOReader sessions appear in the same reading log as manual and web-reader sessions. Once a book has been read in more than one app, **Where you read it** splits the reading time between them, so you can see at a glance how much came from KOReader. On a wide window, each session also has a coloured dot for its source, with the device name where one is known. Hover over the dot to see the source. Progress from KOReader also appears on book details as a KOReader progress source when the user has `koreader_sync`.
 
 On a book page, BookOrbit keeps the canonical progress source by timestamp. If KOReader has the newest update, the KOReader percentage and chapter are shown. If the web reader is newer, the web-reader progress remains canonical. BookOrbit also records when a file was modified after the last KOReader sync so stale device state can be surfaced.
 

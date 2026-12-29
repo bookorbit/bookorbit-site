@@ -4,23 +4,40 @@ description: "Configure metadata providers, field rules, confidence scoring, and
 ---
 
 
-BookOrbit pulls metadata from nine providers and gives you precise control over how each field gets populated. Configure your sources once, tune the rules to match your collection, and let auto-fetch keep everything current.
+BookOrbit pulls metadata from 12 built-in providers and gives you precise control over how each field gets populated. Configure your sources once, tune the rules to match your collection, and let auto-fetch keep everything current.
 
 ## Providers
 
-<img src="/images/metadata/providers.webp" alt="Metadata Providers settings" class="img-lg img-bordered" />
+Providers are listed under **Settings** > **Library** > **Metadata** > **Providers**, on the **Built-in** tab. Use a provider's switch to turn it on or off, and **Configure** to enter its settings. Amazon, Goodreads, Open Library and iTunes are on by default.
+
+<img src="/images/metadata/providers.webp" alt="Built-in tab of the Providers settings, listing 12 sources for general book catalogues, audiobooks, and comics and light novels" class="img-xl img-bordered" />
+
+### General Book Catalogues
 
 | Provider | Credentials | Notes |
 |----------|-------------|-------|
-| **Google Books** | API key (optional) | Without a key, requests are rate-limited by IP |
-| **Amazon** | Domain + session cookie | Strongly recommended - unauthenticated requests are frequently blocked |
-| **Goodreads** | None | |
-| **Hardcover** | API key | From hardcover.app |
+| **Google Books** | API key | From Google Cloud. Cannot be turned on without one |
+| **Amazon** | Session cookie (recommended) | Choose the regional site. Requests without a cookie are frequently blocked |
+| **Goodreads** | None | Also an author enrichment source |
+| **Hardcover** | API token | From hardcover.app/account/api. The token has to pass a test before the provider can be turned on |
 | **Open Library** | None | |
-| **iTunes** | None | Configurable cover resolution: standard or high |
+| **iTunes** | None | Cover resolution: standard or high |
+| **Kobo** | None | Country and language selectors. Reads Kobo's public book pages, which bot protection can block |
+
+### Audiobooks
+
+| Provider | Credentials | Notes |
+|----------|-------------|-------|
 | **Audible** | None | Region selector for non-US storefronts |
-| **AudNexus** | None | Community audiobook metadata; the only author enrichment source |
+| **AudNexus** | None | Community audiobook metadata. Also supplies author descriptions and photos |
+| **Libro.fm** | None | DRM-free audiobook catalogue. Uses an undocumented Libro.fm endpoint |
+
+### Comics and Light Novels
+
+| Provider | Credentials | Notes |
+|----------|-------------|-------|
 | **ComicVine** | API key | From comicvine.gamespot.com |
+| **RanobeDB** | None | Japanese light novels |
 
 A provider shows **Setup Required** until its credentials are entered, and **Throttled** (with a retry countdown) if the provider rate-limits BookOrbit.
 
