@@ -1,0 +1,243 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+
+const THEMES = [
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'auto', label: 'Auto', icon: 'laptop' },
+] as const
+
+// Each size has a matching scale in theme.css.
+const SIZES = [
+  { value: 'xs', label: 'XS' },
+  { value: 'small', label: 'Small' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'large', label: 'Large' },
+]
+---
+
+<button
+  type="button"
+  class="trigger"
+  popovertarget="display-settings"
+  aria-label="Theme and text size"
+  title="Theme and text size"
+>
+  {
+    THEMES.map(({ value, icon }) => (
+      <span class="current" data-theme-option={value}>
+        <Icon name={icon} />
+      </span>
+    ))
+  }
+  <span class="letters" aria-hidden="true">A<small>A</small></span>
+</button>
+
+<div id="display-settings" popover role="dialog" aria-label="Theme and text size" data-display>
+  <fieldset>
+    <legend>Theme</legend>
+    <div class="segments">
+      {
+        THEMES.map(({ value, label, icon }) => (
+          <label title={label}>
+            <input type="radio" name="theme" value={value} />
+            <span>
+              {value === 'auto' ? (
+                label
+              ) : (
+                <>
+                  <Icon name={icon} />
+                  <span class="sr-only">{label}</span>
+                </>
+              )}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Text size</legend>
+    <div class="segments sizes">
+      {
+        SIZES.map(({ value, label }) => (
+          <label title={label}>
+            <input type="radio" name="text-size" value={value} />
+            <span>
+              <span aria-hidden="true">A</span>
+              <span class="sr-only">{label}</span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+</div>
+
+{/* Inlined so the current choices are checked as soon as the controls exist. */}
+<script is:inline>
+  DocsDisplay.sync()
+</script>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[popovertarget="display-settings"]')
+  const panel = document.querySelector<HTMLElement>('#display-settings')
+
+  if (trigger && panel) {
+    const place = () => {
+      const box = trigger.getBoundingClientRect()
+      panel.style.top = `${box.bottom + 8}px`
+      panel.style.right = `${document.documentElement.clientWidth - box.right}px`
+    }
+
+    panel.addEventListener('beforetoggle', (event) => {
+      if ((event as ToggleEvent).newState === 'open') place()
+    })
+
+    addEventListener('resize', () => {
+      if (panel.matches(':popover-open')) place()
+    })
+  }
+</script>
+
+<style>
+  /* Sized in bar units, so the panel holds still while the text size changes under it. */
+  .trigger {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--bar-unit, 1rem) * 0.375);
+    height: calc(var(--bar-unit, 1rem) * 2.25);
+    padding: 0 calc(var(--bar-unit, 1rem) * 0.625);
+    border: 1px solid var(--bar-edge);
+    border-radius: calc(var(--bar-unit, 1rem) * 0.625);
+    background-color: var(--bar-surface);
+    color: var(--bar-strong);
+    font-size: calc(var(--bar-unit, 1rem) * 1);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .trigger:hover {
+    background-color: var(--bar-raised);
+  }
+
+  .current {
+    display: none;
+  }
+
+  :global([data-theme-choice='light']) .current[data-theme-option='light'],
+  :global([data-theme-choice='dark']) .current[data-theme-option='dark'],
+  :global([data-theme-choice='auto']) .current[data-theme-option='auto'] {
+    display: flex;
+  }
+
+  .letters {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .letters small {
+    font-size: 0.7em;
+  }
+
+  [popover] {
+    --bar-unit: calc(1rem / var(--docs-text-scale));
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: calc(var(--bar-unit) * 14);
+    margin: 0;
+    padding: calc(var(--bar-unit) * 0.75);
+    border: 1px solid var(--bar-edge);
+    border-radius: calc(var(--bar-unit) * 0.75);
+    background-color: var(--bar-surface);
+    box-shadow: var(--docs-shadow-panel);
+    color: var(--bar-text);
+    font-size: calc(var(--bar-unit) * 0.875);
+    line-height: 1.4;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  fieldset + fieldset {
+    margin-top: calc(var(--bar-unit) * 0.75);
+  }
+
+  legend {
+    margin-bottom: calc(var(--bar-unit) * 0.375);
+    padding: 0;
+    color: var(--sl-color-gray-3);
+    font-size: calc(var(--bar-unit) * 0.75);
+    font-weight: 600;
+  }
+
+  .segments {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--bar-edge);
+    border-radius: calc(var(--bar-unit) * 0.625);
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    flex: 1;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  input + span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--bar-unit) * 2);
+    border-radius: calc(var(--bar-unit) * 0.5);
+    pointer-events: none;
+  }
+
+  input:hover + span {
+    color: var(--bar-strong);
+  }
+
+  input:checked + span {
+    background-color: var(--bar-raised);
+    color: var(--bar-strong);
+    font-weight: 600;
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: -2px;
+  }
+
+  .sizes label:nth-child(1) {
+    font-size: 0.8em;
+  }
+
+  .sizes label:nth-child(2) {
+    font-size: 0.95em;
+  }
+
+  .sizes label:nth-child(3) {
+    font-size: 1.1em;
+  }
+
+  .sizes label:nth-child(4) {
+    font-size: 1.3em;
+  }
+</style>

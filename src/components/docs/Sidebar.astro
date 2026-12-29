@@ -1,6 +1,7 @@
 ---
-import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro'
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro'
+import NavLinks from '../header/NavLinks.astro'
+import RepoLink from '../header/RepoLink.astro'
 import SidebarList from './SidebarList.astro'
 ---
 
@@ -8,6 +9,30 @@ import SidebarList from './SidebarList.astro'
   <SidebarList entries={Astro.locals.starlightRoute.sidebar} />
 </SidebarPersister>
 
-<div class="md:sl-hidden">
-  <MobileMenuFooter />
+<div class="menu-foot">
+  <NavLinks />
+  <RepoLink />
 </div>
+
+<style>
+  .menu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 0.75rem 1.25rem;
+    border-top: 1px solid var(--docs-border-strong);
+  }
+
+  .menu-foot :global(.nav-links) {
+    margin-inline-start: -0.75rem;
+  }
+
+  /* The header has these from this width up. Starlight's md:sl-hidden loses to the rules above. */
+  @media (min-width: 50rem) {
+    .menu-foot {
+      display: none;
+    }
+  }
+</style>

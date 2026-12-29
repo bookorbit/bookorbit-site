@@ -151,7 +151,7 @@ img.starlight-image-zoom-image:hover {
 .starlight-aside__title {
   display: block;
   margin-bottom: 6px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: -0.01em;
   line-height: 1.4;
 }

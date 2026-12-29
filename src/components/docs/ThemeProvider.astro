@@ -1,0 +1,77 @@
+---
+// Stands in for Starlight's theme script and picker, so theme and text size share one set of rules.
+---
+
+{/* Inlined in <head> so stored choices apply before the first paint. */}
+<script is:inline>
+  window.DocsDisplay = (() => {
+    const root = document.documentElement
+    const system = matchMedia('(prefers-color-scheme: light)')
+    // Starlight's own theme key, so choices made before this script still hold.
+    const KEYS = { theme: 'starlight-theme', size: 'docs-text-size' }
+    const SIZES = ['xs', 'small', 'medium', 'large']
+
+    const read = (key) => {
+      try {
+        return localStorage.getItem(key)
+      } catch {
+        return null
+      }
+    }
+
+    const set = (name, value) => {
+      if (root.dataset[name] === value) return false
+      root.dataset[name] = value
+      return true
+    }
+
+    const applyTheme = (stored) => {
+      const choice = stored === 'light' || stored === 'dark' ? stored : 'auto'
+      set('themeChoice', choice)
+      set('theme', choice === 'auto' ? (system.matches ? 'light' : 'dark') : choice)
+    }
+
+    const applySize = (stored) => {
+      if (!set('textSize', SIZES.includes(stored) ? stored : 'small')) return
+      // The table of contents and the star field measure the layout again on resize.
+      if (document.readyState !== 'loading') dispatchEvent(new Event('resize'))
+    }
+
+    const sync = () => {
+      document.querySelectorAll('[data-display] input').forEach((input) => {
+        const current = input.name === 'theme' ? root.dataset.themeChoice : root.dataset.textSize
+        input.checked = input.value === current
+      })
+    }
+
+    const load = () => {
+      applyTheme(read(KEYS.theme))
+      applySize(read(KEYS.size))
+      sync()
+    }
+
+    document.addEventListener('change', ({ target }) => {
+      if (!target.closest('[data-display]')) return
+      const isSize = target.name === 'text-size'
+      // Starlight stores "auto" as an empty string.
+      const value = target.value === 'auto' ? '' : target.value
+      try {
+        localStorage.setItem(isSize ? KEYS.size : KEYS.theme, value)
+      } catch {}
+      if (isSize) applySize(value)
+      else applyTheme(value)
+    })
+
+    system.addEventListener('change', () => {
+      if (root.dataset.themeChoice === 'auto') applyTheme('auto')
+    })
+
+    // A page restored by Back or Forward still has the choices it was left with.
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) load()
+    })
+
+    load()
+    return { sync }
+  })()
+</script>

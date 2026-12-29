@@ -202,22 +202,36 @@
   );
 }
 
+/*
+ * Text size: Starlight is sized in rem, so scaling the root scales the type and spacing with it,
+ * on top of the reader's browser setting. The sidebars keep their width so the page keeps its room.
+ * The unscoped value is the default size, Small.
+ */
+:root {
+  --docs-text-scale: 0.9375;
+  --sl-sidebar-width: calc(18.75rem / var(--docs-text-scale));
+  --sl-nav-height: calc(3.5rem / var(--docs-text-scale));
+  --sl-nav-pad-x: calc(1rem / var(--docs-text-scale));
+  --sl-nav-pad-y: 0rem;
+  --sl-nav-gap: calc(0.5rem / var(--docs-text-scale));
+  --sl-menu-button-size: calc(2.25rem / var(--docs-text-scale));
+  font-size: calc(100% * var(--docs-text-scale));
+}
+
+:root[data-text-size='xs'] {
+  --docs-text-scale: 0.875;
+}
+
+:root[data-text-size='medium'] {
+  --docs-text-scale: 1;
+}
+
+:root[data-text-size='large'] {
+  --docs-text-scale: 1.0625;
+}
+
 body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-}
-
-/* Match the home-page brand lockup: 32px mark, 17px wordmark, and 9px gap. */
-.header .site-title {
-  gap: 9px;
-  font-size: 17px;
-  font-weight: 640;
-  letter-spacing: -0.015em;
-}
-
-.header .site-title img {
-  width: 32px;
-  height: 32px;
-  max-width: none;
 }
 
 h1#_top,
@@ -231,14 +245,11 @@ h1#_top {
 
 @media (min-width: 50rem) {
   :root {
+    --sl-nav-pad-x: calc(1.25rem / var(--docs-text-scale));
     --sl-text-h2: 1.85rem;
     --sl-text-h3: 1.4rem;
     --sl-text-h4: 1.15rem;
   }
-}
-
-:root[data-theme='light'] .header .site-title {
-  color: color-mix(in srgb, var(--sl-color-accent) 84%, #000);
 }
 
 /* Header */
@@ -270,16 +281,35 @@ h1#_top {
   opacity: 0.4;
 }
 
-.header .right-group {
-  gap: 4px;
+/*
+ * The header and the menu button keep their size at every text size, so they are measured in
+ * --bar-unit: one rem before the text size is applied. It still follows the browser's setting.
+ */
+.page > header.header,
+.page .sl-menu-button {
+  --bar-unit: calc(1rem / var(--docs-text-scale));
 }
 
-.header .social-icons::after {
-  display: none;
+:root {
+  --bar-text: var(--sl-color-text);
+  --bar-strong: var(--sl-color-white);
+  --bar-edge: color-mix(in srgb, var(--sl-color-white) 12%, transparent);
+  --bar-surface: var(--docs-surface);
+  --bar-raised: color-mix(in srgb, var(--sl-color-white) 11%, var(--docs-surface));
 }
 
-.mobile-preferences {
-  align-items: center;
+.page .sl-menu-button {
+  padding: calc(var(--bar-unit) * 0.5);
+  border: 1px solid var(--bar-edge);
+  border-radius: calc(var(--bar-unit) * 0.625);
+  background-color: var(--bar-surface);
+  box-shadow: none;
+  color: var(--bar-strong);
+  font-size: calc(var(--bar-unit) * 1.125);
+}
+
+.page .sl-menu-button:has(~ :popover-open) {
+  background-color: var(--bar-raised);
 }
 
 /* Sidebar */
@@ -399,32 +429,7 @@ mobile-starlight-toc .isMobile a[aria-current='true']::after {
 }
 
 /* Search */
-site-search kbd,
-site-search button[data-open-modal] span {
-  color: var(--sl-color-gray-2);
-}
-
 @media (min-width: 50rem) {
-  site-search button[data-open-modal] {
-    border: 1px solid transparent;
-    border-radius: var(--docs-radius-md);
-    background:
-      linear-gradient(var(--docs-surface), var(--docs-surface)) padding-box,
-      linear-gradient(90deg, var(--docs-grad-1), var(--docs-grad-2) 50%, var(--docs-grad-3))
-        border-box;
-    box-shadow: 0 0 24px var(--docs-glow-soft-2);
-    transition:
-      box-shadow var(--docs-motion-duration) var(--docs-motion-easing),
-      color var(--docs-motion-duration) var(--docs-motion-easing);
-  }
-
-  site-search button[data-open-modal]:hover {
-    box-shadow:
-      0 0 0 1px var(--docs-glow-soft-2),
-      0 0 30px var(--docs-glow-soft-2);
-    color: var(--sl-color-white);
-  }
-
   site-search dialog {
     border-color: var(--docs-border);
     border-radius: var(--docs-radius-lg);
@@ -523,7 +528,6 @@ main footer .meta a:hover {
   }
 
   .right-sidebar-panel a,
-  site-search button[data-open-modal],
   .pagination-links a {
     transition-duration: 1ms;
   }

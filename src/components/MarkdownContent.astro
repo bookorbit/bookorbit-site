@@ -63,6 +63,7 @@ import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro'
 
       const render = () => {
         const palette = readPalette()
+        const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
 
         mermaid.initialize({
           startOnLoad: false,
@@ -76,7 +77,7 @@ import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro'
           },
           themeVariables: {
             background: palette.background,
-            fontSize: '15px',
+            fontSize: `${(rootSize * 15) / 16}px`,
             primaryColor: palette.nodeBg,
             primaryBorderColor: palette.nodeBorder,
             primaryTextColor: palette.nodeText,
@@ -131,7 +132,7 @@ import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro'
 
       new MutationObserver(render).observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ['data-theme'],
+        attributeFilter: ['data-theme', 'data-text-size'],
       })
     }
 

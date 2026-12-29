@@ -32,23 +32,14 @@ export default defineConfig({
       plugins: [starlightLinksValidator(), starlightImageZoom()],
       components: {
         Footer: './src/components/docs/Footer.astro',
+        Header: './src/components/docs/Header.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
         PageTitle: './src/components/docs/PageTitle.astro',
         Sidebar: './src/components/docs/Sidebar.astro',
-        SocialIcons: './src/components/docs/SocialIcons.astro',
+        ThemeProvider: './src/components/docs/ThemeProvider.astro',
         TwoColumnContent: './src/components/docs/TwoColumnContent.astro',
       },
-      logo: {
-        src: './src/assets/bookorbit-mark.png',
-      },
       customCss: ['./src/styles/theme.css', './src/styles/content.css'],
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/bookorbit/bookorbit',
-        },
-      ],
       sidebar: [
         {
           label: 'Getting Started',

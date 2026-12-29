@@ -1,0 +1,105 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro'
+import NavLinks from '../header/NavLinks.astro'
+import RepoLink from '../header/RepoLink.astro'
+import Wordmark from '../header/Wordmark.astro'
+import DisplaySettings from './DisplaySettings.astro'
+---
+
+<div class="bar">
+  <a href="/" class="brand" aria-label="BookOrbit"><Wordmark /></a>
+  <NavLinks />
+  <span class="spacer"></span>
+  <div class="tools">
+    <Search />
+    <DisplaySettings />
+    <RepoLink />
+  </div>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .brand {
+    flex: none;
+    color: var(--sl-color-white);
+    border-radius: 6px;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--bar-unit) * 0.5);
+  }
+
+  /* Page links move into the menu on phones, and so does the repository button. */
+  .bar :global(.nav-links) {
+    margin-inline-start: calc(var(--bar-unit) * 1.25);
+  }
+
+  .bar :global(site-search button[data-open-modal]) {
+    justify-content: center;
+    gap: calc(var(--bar-unit) * 0.5);
+    width: calc(var(--bar-unit) * 2.25);
+    height: calc(var(--bar-unit) * 2.25);
+    padding: 0;
+    border: 1px solid var(--bar-edge);
+    border-radius: calc(var(--bar-unit) * 0.625);
+    background-color: var(--bar-surface);
+    color: var(--sl-color-gray-3);
+    font-size: calc(var(--bar-unit) * 0.875);
+  }
+
+  .bar :global(site-search button[data-open-modal]:hover) {
+    background-color: var(--bar-raised);
+    color: var(--bar-strong);
+  }
+
+  .bar :global(site-search button[data-open-modal] > kbd) {
+    font-size: calc(var(--bar-unit) * 0.75);
+  }
+
+  @media print {
+    .tools {
+      display: none;
+    }
+  }
+
+  @media (max-width: 71.99rem) {
+    .bar :global(site-search button[data-open-modal] > :is(span, kbd)) {
+      display: none;
+    }
+
+    .bar :global(.repo-label) {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .bar :global(site-search button[data-open-modal]) {
+      justify-content: flex-start;
+      width: calc(var(--bar-unit) * 16.25);
+      padding-inline: calc(var(--bar-unit) * 0.75) calc(var(--bar-unit) * 0.375);
+    }
+  }
+
+  @media (max-width: 49.99rem) {
+    .bar :global(.nav-links),
+    .bar :global(.repo) {
+      display: none;
+    }
+  }
+</style>
