@@ -103,7 +103,7 @@ A message with **Undo** follows each choice. Later, the **Hidden** tab lists eve
 
 Open **Discover** from the **More** tab. The app has the same four tabs, and suggestions also appear on Home and on book pages. Two things differ from the web app: there is one minimum rating instead of one for each site, and quick actions such as **Not interested** open when you press and hold a cover.
 
-The settings below are only in the web app.
+The settings below are in the web app.
 
 ## Set up Discover
 

@@ -8,7 +8,7 @@ Put a long fantasy novel down on a Tuesday and pick it up the following Monday. 
 BookOrbit's AI features are for that moment. They do not write books or recommend them. They answer one question while you read: **who is this, and what do I know about them so far?**
 
 :::note
-The AI features are in the **BookOrbit iPhone app only**. The Android app and the web reader do not have them. The web app is where an administrator sets the AI up and where story guides are built.
+The AI features are in the **BookOrbit iPhone app**. The web app is where an administrator sets the AI up and where story guides are built.
 :::
 
 BookOrbit has no AI of its own and sends nothing anywhere until an administrator connects an AI provider and switches a feature on. A server that never does this works exactly as it always has.

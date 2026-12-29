@@ -63,5 +63,4 @@ BookOrbit also answers the system's Visual Intelligence. Point the camera at a b
 | "The AI took too long to answer" | Try again. |
 | "The AI declined to read this photo" | The model refused the image. Try another photo, or another model in the Vision slot. |
 | "The photo couldn't be sent" | Try another photo. |
-| "This device couldn't confirm the app with Apple" | The app could not prove itself to your server, so it will not send photos right now. Try again later. |
 | Only **Barcode** is offered | Cover and Shelf need a server that supports them. |

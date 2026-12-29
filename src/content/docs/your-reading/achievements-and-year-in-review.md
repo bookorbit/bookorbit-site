@@ -60,7 +60,7 @@ The same goal appears on [My Reading](/your-reading/statistics#look-at-your-own-
 
 ## Year in Review
 
-Year in Review tells one year of your reading as a set of cards: books finished, time spent, the book you gave most time to, genres, authors, streaks and more. It is in the iPhone and iPad app, not in the web app. It needs BookOrbit v3.7.0 or later on the server and version 1.8.0 or later of the app.
+Year in Review tells one year of your reading as a set of cards: books finished, time spent, the book you gave most time to, genres, authors, streaks and more. It is in the iPhone and iPad app. It needs BookOrbit v3.7.0 or later on the server and version 1.8.0 or later of the app.
 
 Open the **Activity** tab in the app.
 

@@ -82,7 +82,7 @@ A comic has no text to highlight, so a note belongs to a whole page. Select **No
 
 Marks on the slider show where your notes are. You also find them on the book's **Highlights** tab and under [Annotations](/annotations), where each one opens at its page.
 
-Page notes need BookOrbit v3.11.0 or later and can only be written in the browser. They are not sent to Readwise, KOReader or a Kobo.
+Page notes need BookOrbit v3.11.0 or later and are written in the browser. They are not sent to Readwise, KOReader or a Kobo.
 
 ## Go on to the next issue
 
