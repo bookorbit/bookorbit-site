@@ -5,7 +5,7 @@ description: "Find new and half-heard episodes, play them in the browser, and ke
 
 It is Saturday morning, the laptop is open, and there is an episode you stopped at minute twenty on Thursday's train. In BookOrbit it is the first thing on the Podcasts page, at minute twenty, and the phone will know when you stop again.
 
-The browser is the place to look through your shows, catch up on what is new and listen at a desk. Downloads for offline listening, Up Next, playlists, transcripts and summaries are in the [iPhone and iPad app](/podcasts/iphone-and-ipad).
+The browser is the place to look through your shows, catch up on what is new and listen at a desk. Downloads for offline listening, Up Next, playlists, transcripts and summaries are in the [iPhone and iPad app](/podcasts/iphone-and-ipad) and the [Android app](/podcasts/android).
 
 ## Find your way around
 
@@ -42,7 +42,7 @@ The last part of Home is yours to choose. The buttons at its top right switch it
 
 <img src="/images/podcasts/web-archive.webp" alt="From the archive: six older episodes from six shows, with a button that picks others and the switch between Shows and Archive" class="img-xl img-bordered" />
 
-The suggestions come from the Apple Podcasts charts, which your server reads at most once a day for each category. Without the **Add podcasts** permission, or when Apple cannot be reached, you see shows that are already on your server instead. [Privacy](/privacy#podcasts) says what Apple receives.
+The suggestions come from the Apple Podcasts charts, which your server reads at most once a day for each category. Without the **Add podcasts** permission, or when Apple cannot be reached, you see shows that are already on your server instead. [Privacy](/ios/privacy#podcasts) says what Apple receives.
 
 ### Episodes
 
@@ -87,7 +87,7 @@ If the server cannot fetch it, the player says why and offers **Try again**. Two
 
 ## Your place
 
-While you listen, your place is saved every 15 seconds, and again when you pause, leave the page or close the tab. The same place opens on your iPhone or iPad, and theirs opens here.
+While you listen, your place is saved every 15 seconds, and again when you pause, leave the page or close the tab. The same place opens in the app on your iPhone, iPad or Android phone, and a place saved there opens here.
 
 Stopping in the last 30 seconds counts as finishing: the episode is marked **Played**, and playing it again starts from the beginning.
 
@@ -124,4 +124,4 @@ The server's work for you is listed in **Jobs**, in the sidebar: episodes the se
 | No **Podcasts** in the sidebar | Podcasts are off on the server, or you do not have the **Podcasts** permission. |
 | No **Add a show** button | That needs the **Add podcasts** permission. You can still follow shows that are on the server: select **See shows on this server**, or open **Shows > On this server**. |
 | An episode does not play | The player says why: the server cannot get it from the publisher, or podcast storage is full. |
-| Looking for a transcript or summary | Open the episode in the [iPhone and iPad app](/podcasts/app-text-and-ai). |
+| Looking for a transcript or summary | [Open the episode in the app](/podcasts/app-text-and-ai) on your iPhone, iPad or Android phone. |

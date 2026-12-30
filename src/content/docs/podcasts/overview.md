@@ -5,10 +5,10 @@ description: "What podcasts on your BookOrbit server do, who can use them, and w
 
 You listen to a few shows on the way to work and to the long interviews at the weekend. Your phone's podcast app knows all of that, and your server knows none of it. When you sit down at the computer, the episode you stopped halfway through is somewhere else.
 
-BookOrbit can keep your podcasts beside your books. Your server follows the shows, keeps the episodes people are likely to play next, and remembers where each person stopped, whether they listen in the browser or on an iPhone. Everyone on the server shares one copy of each episode of a shared show, so a show that five people follow is downloaded once.
+BookOrbit can keep your podcasts beside your books. Your server follows the shows, keeps the episodes people are likely to play next, and remembers where each person stopped, whether they listen in the browser, on an iPhone or on an Android phone. Everyone on the server shares one copy of each episode of a shared show, so a show that five people follow is downloaded once.
 
 :::note[Since BookOrbit v4.0.0]
-Podcasts arrive with BookOrbit v4.0.0, marked **Beta**, together with an update of the BookOrbit app for iPhone and iPad. After the server is updated, podcasts are normally on and superusers see them ([Turn podcasts on and off](/podcasts/set-up#turn-podcasts-on-and-off) says when they wait for an administrator). Everyone else sees them once they [have the permission](/podcasts/set-up#give-people-access).
+Podcasts arrive with BookOrbit v4.0.0, marked **Beta**, together with updates of the BookOrbit apps for iPhone, iPad and Android. After the server is updated, podcasts are normally on and superusers see them ([Turn podcasts on and off](/podcasts/set-up#turn-podcasts-on-and-off) says when they wait for an administrator). Everyone else sees them once they [have the permission](/podcasts/set-up#give-people-access).
 
 An app without podcasts shows nothing new on a server that has them. An app with podcasts shows no Podcasts at all on an older server.
 :::
@@ -19,7 +19,7 @@ An app without podcasts shows nothing new on a server that has them. An app with
 
 1. **[Set up podcasts](/podcasts/set-up)** if you run the server: check the folder and the budget, and give people the **Podcasts** permission.
 2. **[Add a show](/podcasts/add-and-follow)** by searching for it, by pasting its feed address, or by importing the list from the podcast app you use now.
-3. **Listen** [in the browser](/podcasts/web) or [on iPhone and iPad](/podcasts/iphone-and-ipad). Your place goes with you from one to the other.
+3. **Listen** [in the browser](/podcasts/web), [on iPhone and iPad](/podcasts/iphone-and-ipad) or [on Android](/podcasts/android). Your place goes with you from one to the other.
 
 ## What your server does
 
@@ -33,19 +33,20 @@ An app without podcasts shows nothing new on a server that has them. An app with
 
 | You want to | Where you can |
 |-------------|---------------|
-| Find a show by name or by its address, and follow it | Browser, iPhone, iPad |
+| Find a show by name or by its address, and follow it | Browser, iPhone, iPad, Android |
 | Import or export your list of shows | Browser |
-| Listen and keep your place | Browser, iPhone, iPad, Apple Watch |
-| Download episodes and listen offline | iPhone, iPad, Apple Watch |
-| Use Up Next and playlists | iPhone, iPad |
-| Read transcripts, summaries and AI chapters, and ask questions | iPhone, iPad |
-| Listen in the car | CarPlay |
-| Use the widget or ask Siri | iPhone, iPad |
+| Listen and keep your place | Browser, iPhone, iPad, Android, Apple Watch |
+| Download episodes and listen offline | iPhone, iPad, Android, Apple Watch |
+| Use Up Next and playlists | iPhone, iPad, Android |
+| Read transcripts, summaries and AI chapters, and ask questions | iPhone, iPad, Android |
+| Listen in the car | CarPlay, Android Auto |
+| Use a widget | iPhone, iPad, Android |
+| Ask Siri | iPhone, iPad |
 | Set up podcasts and watch storage and feeds | Browser |
 
-The browser plays episodes from your server. Transcripts, summaries and AI chapters are in the iPhone and iPad app, and [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) says where each one is made.
+The browser plays episodes from your server. Transcripts, summaries and AI chapters are in the iPhone, iPad and Android apps, and [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) says where each one is made.
 
-Podcasts on Apple Watch, finding sponsors with your own device and podcast statistics need BookOrbit Premium, and so does keeping more than 7 episodes downloaded on a device. The other podcast features of the app are free.
+Podcasts on Apple Watch, finding sponsors on your iPhone or iPad and podcast statistics need BookOrbit Premium, and so does keeping more than 7 episodes downloaded on a device. The other podcast features of the apps are free.
 
 ## Who can do what
 
@@ -66,7 +67,8 @@ Three permissions decide it. Superusers have all three; everyone else has none u
 | [Setting Up Podcasts](/podcasts/set-up) | Where do the files go, and how do I turn podcasts on? |
 | [Adding & Following Shows](/podcasts/add-and-follow) | How do I find a show, bring my list, or keep a feed to myself? |
 | [Listening in the Browser](/podcasts/web) | Where do I find my episodes, and how does the player work? |
-| [Listen on iPhone and iPad](/podcasts/iphone-and-ipad) | How do I listen on the go? |
+| [Listen on iPhone and iPad](/podcasts/iphone-and-ipad) | How do I listen on an iPhone or iPad? |
+| [Listen on Android](/podcasts/android) | How do I listen on an Android phone? |
 | [Text, Chapters, Summaries & Questions](/podcasts/app-text-and-ai) | How do I read an episode, get its summary or ask about it? |
 | [Watch, Car, Widget & Siri](/podcasts/watch-car-widget-siri) | How do I play without the phone in my hand? |
 | [Podcast Storage & Feeds](/podcasts/storage-and-feeds) | What is kept, when is it fetched, and why does a show not update? |

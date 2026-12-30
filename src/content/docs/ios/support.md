@@ -1,5 +1,5 @@
 ---
-title: "BookOrbit iOS Support"
+title: "iOS Support"
 description: "Get help with the BookOrbit iPhone and Apple Watch apps, server connections, and Premium purchases."
 ---
 
@@ -10,7 +10,7 @@ BookOrbit for iPhone, iPad and Apple Watch connects to a BookOrbit server and ke
 - Ask setup and usage questions in [GitHub Discussions](https://github.com/bookorbit/bookorbit/discussions).
 - Report a reproducible app or server problem with the [bug report form](https://github.com/bookorbit/bookorbit/issues/new?template=bug_report.yml).
 - Request a feature with the [feature request form](https://github.com/bookorbit/bookorbit/issues/new?template=feature_request.yml).
-- Report a security or privacy concern privately through [GitHub Security Advisories](https://github.com/bookorbit/bookorbit/security/advisories/new).
+- For a security or privacy concern, [open an issue](https://github.com/bookorbit/bookorbit/issues/new?template=question.yml&title=Private+contact+request) titled "Private contact request" with no details. A maintainer will reply with a private way to send them.
 
 Include the BookOrbit iOS version, iOS or watchOS version, server version, and the steps that reproduce the problem. Do not post passwords, access tokens, private server addresses, or diagnostic archives in a public issue.
 
@@ -26,5 +26,5 @@ Yearly subscriptions are managed through [Apple's subscription settings](https:/
 
 ## Privacy
 
-Read the [BookOrbit iOS Privacy Policy](/privacy) for details about on-device data, self-hosted servers, App Store purchases, and optional network services.
+Read the [BookOrbit iOS Privacy Policy](/ios/privacy) for details about on-device data, self-hosted servers, App Store purchases, and optional network services.
 

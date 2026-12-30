@@ -34,6 +34,8 @@ The app also plays your [podcasts](/podcasts/iphone-and-ipad), on [Apple Watch, 
 
 ## Android
 
+The app also plays your [podcasts](/podcasts/android), in [Android Auto and on a home screen widget](/podcasts/watch-car-widget-siri) too. Podcasts need an up-to-date app and a server running BookOrbit v4.0.0 or later with [podcasts turned on](/podcasts/set-up).
+
 <img src="/images/mobile-apps/android-app-gallery.webp" alt="Eight BookOrbit Android screens showing Home, the library, reader themes, audiobook playback, Constellations, achievements, reading activity, and Book Radar" />
 
 ## Apple Watch
@@ -42,5 +44,5 @@ The app also plays your [podcasts](/podcasts/iphone-and-ipad), on [Apple Watch, 
 
 ## Help and privacy
 
-- iPhone, iPad and Apple Watch: [support](/support) and [privacy policy](/privacy)
+- iPhone, iPad and Apple Watch: [support](/ios/support) and [privacy policy](/ios/privacy)
 - Android: [support](/android/support) and [privacy policy](/android/privacy)

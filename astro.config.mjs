@@ -8,6 +8,8 @@ import { remarkMermaid } from './src/plugins/remark-mermaid.mjs'
 
 export default defineConfig({
   site: 'https://bookorbit.app',
+  // Released apps and store listings link to the old addresses.
+  redirects: { '/privacy': '/ios/privacy/', '/support': '/ios/support/' },
   markdown: {
     processor: unified({ remarkPlugins: [remarkMermaid], rehypePlugins: [rehypeTables] }),
   },
@@ -118,6 +120,7 @@ export default defineConfig({
             { label: 'Adding & Following Shows', slug: 'podcasts/add-and-follow' },
             { label: 'Listening in the Browser', slug: 'podcasts/web' },
             { label: 'Listen on iPhone and iPad', slug: 'podcasts/iphone-and-ipad' },
+            { label: 'Listen on Android', slug: 'podcasts/android' },
             { label: 'Text, Chapters, Summaries & Questions', slug: 'podcasts/app-text-and-ai' },
             { label: 'Watch, Car, Widget & Siri', slug: 'podcasts/watch-car-widget-siri' },
             { label: 'Podcast Storage & Feeds', slug: 'podcasts/storage-and-feeds' },
@@ -188,9 +191,9 @@ export default defineConfig({
         {
           label: 'Support & Legal',
           items: [
-            { label: 'BookOrbit iOS Support', slug: 'support' },
-            { label: 'Privacy Policy', slug: 'privacy' },
-            { label: 'BookOrbit Android Support', slug: 'android/support' },
+            { label: 'iOS Support', slug: 'ios/support' },
+            { label: 'iOS Privacy Policy', slug: 'ios/privacy' },
+            { label: 'Android Support', slug: 'android/support' },
             { label: 'Android Privacy Policy', slug: 'android/privacy' },
           ],
         },

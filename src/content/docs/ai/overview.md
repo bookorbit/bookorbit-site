@@ -27,7 +27,7 @@ In the app, while reading a text book:
 
 ## For podcasts
 
-On a server with [podcasts](/podcasts/overview), a feature called **Podcast insights** lets the server's AI write an episode's summary and chapters, answer questions about it and mark its sponsor segments. These work in the app on iPhone and iPad, need no Apple Intelligence and no BookOrbit Premium. [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) has the details.
+On a server with [podcasts](/podcasts/overview), a feature called **Podcast insights** lets the server's AI write an episode's summary and chapters, answer questions about it and mark its sponsor segments. These work in the apps on iPhone, iPad and Android, need no Apple Intelligence and no BookOrbit Premium. [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) has the details.
 
 ## Who sets up what
 
@@ -68,8 +68,8 @@ There are two kinds of AI behind these features, and some features use none.
 | **Photo scans** on **Cover** and **Shelf** | Your choice | Not used | By default the phone reads the photo itself, with Apple's text recognition, which is not Apple Intelligence and works on any iPhone. Choose in **Settings > Photo Scans**. |
 | **Barcode** scans, **Visual Intelligence** lookups, the **Who Is This in a Book** Siri action | Not used | Not used | No BookOrbit AI involved. Visual Intelligence is Apple's own feature and needs an iPhone that offers it. |
 | Podcast **summaries, chapters** and **questions** about an episode | Required | Not used | Free for listeners. |
-| Podcast **sponsor segments** | Used where it can | Where the server cannot | Finding them on the phone needs **BookOrbit Premium** and works in English only. |
-| Podcast **transcripts** | Not used | Not used | From the publisher, your transcription machine or service, or the phone's own speech recognition. |
+| Podcast **sponsor segments** | Used where it can | Where the server cannot | Finding them on an iPhone or iPad needs **BookOrbit Premium** and works in English only. |
+| Podcast **transcripts** | Not used | Not used | From the publisher, your transcription machine or service, or the speech recognition of an iPhone or iPad. |
 
 ### What the iPhone needs for Apple Intelligence
 
@@ -91,7 +91,7 @@ This is the part worth reading slowly, because it depends on the feature.
 | Photo scans, when the reader chooses an AI option | The photo being scanned. | Everything else. Matching the books it reads against your library happens on your server. |
 | Podcast insights | An episode's transcript, its title, length and language and the show's title; for a question, also the question, the summary and the earlier questions and answers. A question about a long episode sends only parts of the transcript. | Account names and listening history. |
 
-The first time an administrator switches a feature on, BookOrbit asks them to confirm what it sends, and records who confirmed and when. The iPhone asks each reader again before passages or photos leave the phone, and before the server's AI is used for a podcast episode.
+The first time an administrator switches a feature on, BookOrbit asks them to confirm what it sends, and records who confirmed and when. The iPhone asks each reader again before passages or photos leave the phone. Before the server's AI is used for a podcast episode, the iPhone, iPad and Android apps each ask first.
 
 The provider handles that text under its own terms. Running a model on your own hardware keeps everything on your network; see [Setting Up AI](/ai/connect-a-provider#running-a-model-at-home).
 

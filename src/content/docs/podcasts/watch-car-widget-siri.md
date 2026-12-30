@@ -1,12 +1,12 @@
 ---
 title: "Watch, Car, Widget & Siri"
-description: "Play your podcasts from Apple Watch, CarPlay, the Home Screen and Lock Screen, or by asking Siri."
+description: "Play your podcasts from Apple Watch, CarPlay or Android Auto, from a widget, or by asking Siri."
 ---
 
 Your hands are on the wheel, or deep in the washing up, and the phone is somewhere in your coat. The episode you were listening to is still within reach.
 
 :::note[Since BookOrbit v4.0.0]
-This needs an up-to-date BookOrbit app for iPhone and iPad and a server running BookOrbit v4.0.0 or later with [podcasts turned on](/podcasts/set-up). CarPlay, the widget and Siri are free. Podcasts on Apple Watch need BookOrbit Premium and watchOS 11 or later.
+This needs an up-to-date BookOrbit app for iPhone and iPad or for Android, and a server running BookOrbit v4.0.0 or later with [podcasts turned on](/podcasts/set-up). CarPlay, Android Auto, the widgets and Siri are free. Podcasts on Apple Watch need BookOrbit Premium and watchOS 11 or later.
 :::
 
 ## Apple Watch
@@ -27,11 +27,15 @@ With CarPlay, BookOrbit has a **Podcasts** tab: **Up Next** first, then what is 
 
 Without a connection the tab lists only what is on your iPhone, so download episodes before a drive through patchy signal.
 
+With Android Auto, BookOrbit has a **Podcasts** tab too: the start of **Up Next**, then what is new in your Inbox, and under **Browse** your **Inbox**, **Shows** and **Downloaded** episodes. The playing screen has skip back and forward, speed and a sleep timer, and the car's queue lists the episode's chapters, or Up Next when it has none. Without a connection the tab lists Up Next and what is on your phone.
+
 ## Widget
 
-Add the **Podcasts** widget to the Home Screen or the Lock Screen. It shows the episode you are listening to, or the first in **Up Next**, and lets you play and pause. While it shows the episode you are listening to, the wider size also has skip and sleep timer buttons.
+On iPhone and iPad, add the **Podcasts** widget to the Home Screen or the Lock Screen. It shows the episode you are listening to, or the first in **Up Next**, and lets you play and pause. While it shows the episode you are listening to, the wider size also has skip and sleep timer buttons.
 
 <img src="/images/podcasts/app-widget.webp" alt="The Podcasts widget on an iPhone Home Screen, with the artwork, the progress of the episode, skip and play buttons and a sleep timer" class="img-sm img-bordered" />
+
+On Android, add the **Podcasts** widget to your home screen. It shows the episode you are listening to, or the first in **Up Next**, and lets you play and pause. Tap the widget to open that episode. You can resize it.
 
 ## Siri and Shortcuts
 

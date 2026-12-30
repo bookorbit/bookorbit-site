@@ -17,7 +17,7 @@ You can follow up to 1,000 shows.
 
 ## Add a new show
 
-**Add a show**, at the top of the Podcasts page, needs the **Add podcasts** permission. It has three ways in: **Search**, **Feed address** and **Import a list**.
+**Add a show**, at the top of the Podcasts page, needs the **Add podcasts** permission. It has three ways in: **Search**, **Feed address** and **Import a list**. The [iPhone and iPad app](/podcasts/iphone-and-ipad#find-your-podcasts) and the [Android app](/podcasts/android#find-your-podcasts) add a show by name or address too.
 
 <img src="/images/podcasts/add-search.webp" alt="Add a show with directory results for NPR, a Follow button on each show not yet followed and Following on the one already followed" class="img-xl img-bordered" />
 

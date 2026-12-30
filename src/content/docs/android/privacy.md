@@ -75,4 +75,4 @@ This policy may be updated as BookOrbit changes. The effective date at the top o
 
 ## Contact
 
-For questions about the Android app's privacy, open an issue in the [BookOrbit Android support repository](https://github.com/bookorbit/bookorbit-android-support/issues/new/choose), without secrets or private details. Report a security concern privately through [GitHub Security Advisories](https://github.com/bookorbit/bookorbit/security/advisories/new). For data held by a self-hosted server, contact that server's administrator.
+For questions about the Android app's privacy, open an issue in the [BookOrbit Android support repository](https://github.com/bookorbit/bookorbit-android-support/issues/new/choose), without secrets or private details. To report a security concern, [open an issue](https://github.com/bookorbit/bookorbit/issues/new?template=question.yml&title=Private+contact+request) titled "Private contact request" with no details, and a maintainer will reply with a private way to send them. For data held by a self-hosted server, contact that server's administrator.

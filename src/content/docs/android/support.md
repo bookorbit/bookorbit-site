@@ -1,9 +1,9 @@
 ---
-title: "BookOrbit Android Support"
+title: "Android Support"
 description: "Get help with the BookOrbit Android app, server connections, and Premium purchases."
 ---
 
-BookOrbit for Android connects to a BookOrbit server and keeps supported books, audiobooks, and reading state available offline.
+BookOrbit for Android connects to a BookOrbit server and keeps supported books, audiobooks, podcasts, and reading state available offline.
 
 ## Get help
 
@@ -11,7 +11,7 @@ BookOrbit for Android connects to a BookOrbit server and keeps supported books, 
 - Report a reproducible app problem with the [bug report form](https://github.com/bookorbit/bookorbit-android-support/issues/new?template=bug_report.yml).
 - Request a feature with the [feature request form](https://github.com/bookorbit/bookorbit-android-support/issues/new?template=feature_request.yml).
 - Report a problem with the server itself in the [BookOrbit server repository](https://github.com/bookorbit/bookorbit/issues/new/choose).
-- Report a security or privacy concern privately through [GitHub Security Advisories](https://github.com/bookorbit/bookorbit/security/advisories/new).
+- For a security or privacy concern, [open an issue](https://github.com/bookorbit/bookorbit/issues/new?template=question.yml&title=Private+contact+request) titled "Private contact request" with no details. A maintainer will reply with a private way to send them.
 
 Include the app's build number (shown under **More > Settings > About**), your phone and its Android version, your server version, and the steps that reproduce the problem. Do not post passwords, access tokens, or private server addresses in a public issue.
 

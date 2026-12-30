@@ -80,7 +80,7 @@ The other settings:
 | **Most a follower may keep** | 10 episodes | The largest "latest" a person can choose for one show. From 1 to 50. |
 | **Allow "every new episode"** | Off | Lets a follower keep every episode that has arrived since they followed a show, and each new one. It can fill the budget quickly. |
 | **Allow "keep forever"** | Off | Lets a follower keep a show's stored episodes for good. They are never cleared away, so they can fill the budget. People with **Manage podcasts** always can. |
-| **Sponsor skip** | On | Marks sponsor segments in the iPhone and iPad app, so people can skip them. Each person chooses how. |
+| **Sponsor skip** | On | Marks sponsor segments in the iPhone, iPad and Android apps, so people can skip them. Each person chooses how. |
 
 Each change is saved as soon as you leave the field or pick a choice. [Skipping sponsors](/podcasts/transcripts-chapters-ai#skipping-sponsors) says what the last setting needs.
 
@@ -92,7 +92,7 @@ While podcasts are off, the page shows one screen: the folder, the budget, what 
 
 Once podcasts are on, the page has four tabs, **Settings**, **Storage**, **Feeds** and **Transcripts**, and the **Podcasts** switch at the top of **Settings** turns them off.
 
-Turning podcasts off hides them for everyone, in the browser and in the app, and stops all fetching. Nothing is deleted: shows, files and everyone's progress stay until podcasts are on again. The page goes back to its first screen, where **Turn on podcasts** brings everything back.
+Turning podcasts off hides them for everyone, in the browser and in the apps, and stops all fetching. Nothing is deleted: shows, files and everyone's progress stay until podcasts are on again. The page goes back to its first screen, where **Turn on podcasts** brings everything back.
 
 ## Give people access
 
@@ -102,7 +102,7 @@ The account editor has a **Podcasts** group with three permissions. Open **Setti
 |------------|----------------|
 | **Podcasts** | Shows **Podcasts** in the sidebar. Follow shows that are on this server, and play them. |
 | **Add podcasts** | Search the directory, add a feed by its address and import a list. It comes with **Podcasts**. |
-| **Manage podcasts** | The podcast settings, storage, feed health and transcription. Delete any shared show, remove an episode's stored file, see everyone's downloads and transcripts in **Jobs**, and hide explicit podcasts for a person. In the iPhone and iPad app, also remove a transcript, chapters or a summary. |
+| **Manage podcasts** | The podcast settings, storage, feed health and transcription. Delete any shared show, remove an episode's stored file, see everyone's downloads and transcripts in **Jobs**, and hide explicit podcasts for a person. In the iPhone, iPad and Android apps, also remove a transcript, chapters or a summary. |
 
 Deleting a show, and opening an episode's page to remove its file, transcript, chapters or summary, also needs **Podcasts**.
 
@@ -116,11 +116,11 @@ Open the person, then **Restrictions**, and turn on **Hide explicit podcasts**. 
 
 The switch is there while podcasts are on, for an account that already exists and is not a superuser, and only for people who have both **Manage users** and **Manage podcasts**.
 
-The app follows too. It removes explicit episodes that person had already downloaded, with their transcripts and summaries, and takes them off their Apple Watch. An episode that is playing goes once it ends.
+The apps follow too. They remove explicit episodes that person had already downloaded, with their transcripts and summaries, and the iPhone app also takes them off their Apple Watch. An episode that is playing goes once it ends.
 
 ## Let the server make transcripts
 
-This step is optional. Without it, transcripts come from publishers and from the app on each person's own device. With it, the server writes transcripts itself in the background, for episodes someone has asked to prepare in the iPhone and iPad app, and for new episodes of shows whose **Prepare Episodes** setting there is **Always**. Where **Podcast insights** is on and the person has agreed to the server's AI in the app, the summary and chapters can follow with every app closed. [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) says what people see.
+This step is optional. Without it, transcripts come from publishers and from the iPhone and iPad app on each person's own device. With it, the server writes transcripts itself in the background, for episodes someone has asked to prepare in the iPhone, iPad or Android app, and for new episodes of shows whose **Prepare Episodes** setting in an app is **Always**. Where **Podcast insights** is on and the person has agreed to the server's AI in an app, the summary and chapters can follow with every app closed. [Transcripts, Chapters & AI](/podcasts/transcripts-chapters-ai) says what people see.
 
 **Settings > Server > Podcasts > Transcripts** lists what makes them. Select **Add machine or service** and choose one of two kinds:
 
